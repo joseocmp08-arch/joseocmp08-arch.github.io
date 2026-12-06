@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alumnos 1 a 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Plan: negro con degradados rojos de la marca. Barra lateral + contenido. Elemento firma: la regla de 12 semanas (4 de preparación, 8 de acción). */
+  --bg:#060506;--panel:#110d0f;--panel2:#181214;--line:#2b2125;--text:#f7f1f1;--muted:#a3979a;
+  --red:#e0283a;--red-d:#8f1220;--good:#41d392;--warn:#f6b73c;--bad:#ff6171;
+  --display:'Playfair Display',Georgia,serif;--body:'Poppins',system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{background:radial-gradient(700px 480px at 92% -8%,rgba(150,18,32,.34),transparent 70%),radial-gradient(600px 420px at -10% 108%,rgba(209,31,47,.16),transparent 70%),var(--bg);background-attachment:fixed;color:var(--text);font:400 14px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:600;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;padding:22px 16px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px;background:rgba(6,5,6,.6);backdrop-filter:blur(6px)}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px}
+.brand b{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(140deg,var(--red),var(--red-d));font-family:var(--display);font-size:18px}
+.brand span{font-family:var(--display);font-size:17px;line-height:1.1}
+.brand small{display:block;font:500 10px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:500}
+.nav a:hover{color:var(--text);background:var(--panel2)}
+.nav a.on{color:var(--text);background:linear-gradient(90deg,rgba(224,40,58,.22),rgba(224,40,58,.04));box-shadow:inset 2px 0 0 var(--red)}
+.nav svg{width:18px;height:18px;flex:none}
+.side .foot{margin-top:auto;padding:10px;font-size:12px;color:var(--muted)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--warn);margin-right:6px}
+.dot.ok{background:var(--good)}.dot.err{background:var(--bad)}
+
+main{padding:28px clamp(16px,3vw,40px) 60px;max-width:1280px;width:100%}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.top h1{font-family:var(--display);font-size:clamp(28px,4vw,40px);line-height:1.05;font-weight:700}
+.top h1 em{color:var(--red);font-style:italic}
+.top p{color:var(--muted);margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel2);padding:9px 16px;border-radius:11px;font-weight:500;transition:transform .15s,border-color .15s,background .15s}
+.btn:hover{border-color:#5a2a32;transform:translateY(-1px)}
+.btn.red{background:linear-gradient(135deg,var(--red),var(--red-d));border-color:transparent;font-weight:600}
+.btn.sm{padding:5px 11px;font-size:12px;border-radius:9px}
+.btn.ghost{background:transparent}
+.btn.danger{color:var(--bad)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+.banner{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 16px;border:1px dashed #6d2a33;border-radius:14px;background:rgba(224,40,58,.07);margin-bottom:20px}
+.banner b{color:var(--red)}
+
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:16px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:18px;animation:up .45s both}
+@keyframes up{from{opacity:.0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card h3{font-size:13px;font-weight:600;letter-spacing:.02em;margin-bottom:12px;color:var(--muted);text-transform:uppercase}
+.kpi .v{font-family:var(--display);font-size:36px;line-height:1.05;font-weight:700}
+.kpi .s{color:var(--muted);font-size:12px;margin-top:4px}
+.kpi.hot{background:linear-gradient(150deg,rgba(224,40,58,.28),var(--panel) 70%);border-color:#5a2029}
+.two{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.three{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+
+.pill{display:inline-flex;align-items:center;gap:5px;padding:2px 10px;border-radius:99px;font-size:11.5px;font-weight:600;border:1px solid var(--line);background:var(--panel)}
+.pill.good{color:var(--good);border-color:#1f5a41;background:rgba(65,211,146,.08)}
+.pill.warn{color:var(--warn);border-color:#6b5018;background:rgba(246,183,60,.08)}
+.pill.bad{color:var(--bad);border-color:#6d2a33;background:rgba(255,97,113,.08)}
+.pill.ex{color:var(--muted);border-style:dashed}
+.pill.gold{color:#fff;border-color:transparent;background:linear-gradient(110deg,var(--red-d),var(--red),#ff8a5b,var(--red),var(--red-d));background-size:240% 100%;animation:shine 3.5s linear infinite}
+@keyframes shine{to{background-position:-240% 0}}
+
+.avatar{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;background:linear-gradient(140deg,var(--red-d),var(--red));font-weight:700;font-size:15px}
+.avatar.lg{width:64px;height:64px;font-size:22px}
+
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.tools input,.tools select,.f input,.f select,.f textarea{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-width:0}
+.tools input{flex:1;min-width:180px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:transparent;border-radius:99px;padding:6px 14px;color:var(--muted);font-weight:500}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff}
+
+.cards{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.scard{display:flex;flex-direction:column;gap:14px;text-align:left;width:100%;cursor:pointer;transition:transform .18s,border-color .18s}
+.scard:hover{transform:translateY(-3px);border-color:#6d2a33}
+.scard .h{display:flex;gap:12px;align-items:center}
+.scard .h div{min-width:0}
+.scard .h b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scard .h small{color:var(--muted)}
+.clamp{color:var(--muted);font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bar{height:8px;border-radius:99px;background:#241b1e;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--red-d),var(--red),#ff8a5b);transition:width .6s}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--muted)}
+.meta b{color:var(--text)}
+
+/* Regla de 12 semanas */
+.ruler{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
+.ruler button{position:relative;border:1px solid var(--line);background:var(--panel);height:46px;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:var(--muted);transition:transform .15s}
+.ruler button b{font-size:15px;color:var(--text);line-height:1}
+.ruler button.prep{border-bottom:3px solid #6b5018}
+.ruler button.act{border-bottom:3px solid var(--red-d)}
+.ruler button.full{background:rgba(65,211,146,.12);border-color:#1f5a41}
+.ruler button.part{background:rgba(246,183,60,.1);border-color:#6b5018}
+.ruler button.miss{background:rgba(255,97,113,.1);border-color:#6d2a33}
+.ruler button.cur{box-shadow:0 0 0 2px var(--red)}
+.ruler button.sel{transform:translateY(-3px);background:var(--panel2);border-color:var(--text)}
+.ruler-key{display:flex;justify-content:space-between;color:var(--muted);font-size:11.5px;margin:6px 2px 0}
+.ruler-key span:first-child{color:var(--warn)}.ruler-key span:last-child{color:var(--red)}
+
+.chk{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.chk label{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);cursor:pointer;transition:border-color .15s,background .15s}
+.chk label:hover{border-color:#5a2a32}
+.chk label.done{background:rgba(65,211,146,.07);border-color:#1f5a41}
+.chk input{position:absolute;opacity:0;pointer-events:none}
+.box{width:22px;height:22px;border-radius:7px;border:2px solid #53393f;display:grid;place-items:center;flex:none;transition:all .15s}
+.chk label.done .box{background:var(--good);border-color:var(--good)}
+.box svg{width:14px;height:14px;stroke:#04150d;stroke-width:3;fill:none;opacity:0}
+.chk label.done .box svg{opacity:1}
+.chk input:focus-visible+.box{outline:2px solid var(--red);outline-offset:2px}
+.chk small{color:var(--muted);display:block}
+
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;font-weight:600;padding:6px 8px}
+td{padding:8px;border-top:1px solid var(--line);vertical-align:middle}
+td input{width:100%;max-width:70px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+.scroll{overflow-x:auto}
+
+.list{display:flex;flex-direction:column}
+.li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}
+.li:first-child{border-top:0}
+.li .t{min-width:0}
+.li .t small{display:block;color:var(--muted)}
+.empty{color:var(--muted);padding:14px 0;text-align:center}
+
+.quote{padding:18px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(170deg,var(--panel2),var(--panel));position:relative}
+.quote q{display:block;font-family:var(--display);font-style:italic;font-size:18px;line-height:1.4;quotes:none;margin-bottom:12px}
+.quote::before{content:"“";position:absolute;right:16px;top:-6px;font:700 70px/1 var(--display);color:rgba(224,40,58,.35)}
+
+.bars .br{display:grid;grid-template-columns:120px 1fr 74px;gap:10px;align-items:center;padding:5px 0;font-size:13px}
+.bars .br span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bars .br span:last-child{text-align:right}
+.bars .bar{position:relative}
+.bars .goal{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--text);opacity:.6}
+.funnel .fr{margin:8px 0}
+.funnel .fr div{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
+.big{font-family:var(--display);font-size:28px;font-weight:700}
+.note{color:var(--muted);font-size:12.5px;margin-top:10px}
+.insight{padding:12px 14px;border-left:3px solid var(--red);background:rgba(224,40,58,.06);border-radius:0 12px 12px 0;margin-top:10px}
+svg text{fill:var(--muted);font:11px var(--body)}
+
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:16px;z-index:50;animation:up .2s both}
+.modal{width:min(560px,100%);max-height:92vh;overflow:auto;background:var(--panel);border:1px solid #4a2a31;border-radius:20px;padding:22px}
+.modal h2{font-family:var(--display);font-size:24px;margin-bottom:14px}
+.f{display:grid;gap:12px}
+.f label{display:grid;gap:5px;font-size:12px;color:var(--muted);font-weight:500}
+.f .two2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f textarea{min-height:90px;resize:vertical}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--text);color:#150b0d;padding:10px 18px;border-radius:99px;font-weight:600;z-index:60;animation:up .25s both}
+.back{background:none;border:0;color:var(--muted);padding:0;margin-bottom:12px}
+.back:hover{color:var(--text)}
+
+@media (max-width:860px){
+  .app{grid-template-columns:1fr}
+  .side{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;flex-direction:row;padding:6px;border-right:0;border-top:1px solid var(--line);z-index:40;background:rgba(6,5,6,.95)}
+  .brand,.side .foot{display:none}
+  .nav{display:flex;width:100%;justify-content:space-around}
+  .nav a{flex-direction:column;gap:2px;font-size:11px;padding:6px 8px}
+  main{padding-bottom:90px}
+  .two{grid-template-columns:1fr}
+  .ruler button{height:42px}
+  .bars .br{grid-template-columns:90px 1fr 60px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><b>V</b><span>Vive de la edición<small>Alumnos 1 a 1</small></span></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="foot" id="sync"></div>
+  </aside>
+  <main id="main"></main>
+</div>
+<div id="layer"></div>
+
+<script>
+"use strict";
+/* ---------- utilidades ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,8);
+const usd=n=>'$'+Math.round(n||0).toLocaleString('en-US');
+const iso=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*60000);return z.toISOString().slice(0,10)};
+const todayISO=()=>iso(new Date());
+const DAY=864e5;
+const initials=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase()||'?';
+const fdate=d=>{try{return new Date(d+'T00:00:00').toLocaleDateString('es',{day:'numeric',month:'short',year:'numeric'})}catch(e){return d||''}};
+const daysSince=d=>d?Math.floor((new Date(todayISO()+'T00:00:00')-new Date(d+'T00:00:00'))/DAY):null;
+const agoTxt=d=>{const n=daysSince(d);return n===null?'Sin llamadas registradas':n<=0?'Hoy':n===1?'Ayer':'Hace '+n+' días'};
+const pct=n=>Math.round((n||0)*100)+'%';
+const IC={
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8v10a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>',
+  users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 4.5a3.5 3.5 0 010 7M18 14a6 6 0 013.5 6"/></svg>',
+  quote:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+  chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/></svg>',
+  tick:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+};
+
+/* ---------- programa ---------- */
+const WEEKS=[
+ {t:'Base y nicho',e:'Lista inicial de 20 creadores'},
+ {t:'Portafolio',e:'Portafolio o prueba gratis lista'},
+ {t:'Mensaje y sistema',e:'Mensaje, precio y lista final'},
+ {t:'Primer contacto',e:'Primer cliente potencial contactado'},
+ {t:'Mensajes y seguimiento',e:'Mensajes diarios activos'},
+ {t:'Mensajes y seguimiento',e:'Primeras pruebas gratis entregadas'},
+ {t:'Primer cliente de pago',e:'Propuesta de precio enviada'},
+ {t:'Primer cliente de pago',e:'Primer cliente de pago cerrado'},
+ {t:'Sumar clientes',e:'Segundo cliente en conversación'},
+ {t:'Sumar clientes',e:'Precio ajustado con lo aprendido'},
+ {t:'Clientes fijos y meta',e:'Cliente que repite'},
+ {t:'Clientes fijos y meta',e:'Balance final con Joe'}
+];
+const KEYS=n=>n>=4?['asistio','entregable','cambios','mensajes']:['asistio','entregable','cambios'];
+const LABEL=(n,k)=>({asistio:'Asistió a la llamada semanal',entregable:WEEKS[n-1].e,cambios:'Aplicó los cambios de la revisión',mensajes:'Envió los mensajes diarios'}[k]);
+const HINT={asistio:'Llamada 1 a 1 con Joe',entregable:'Entregable de la semana',cambios:'Lo que Joe marcó en la revisión',mensajes:'Contacto diario con creadores'};
+const STATUS={activo:'Activo',pausado:'Pausado',terminado:'Terminado'};
+const TKIND=['Texto','Video','Captura de resultado'];
+const EKIND=['Pago único','Mensual','Por video','Bono'];
+
+/* ---------- cálculos ---------- */
+function curWeek(s){
+  const d=Math.floor((new Date(todayISO()+'T00:00:00')-new Date(s.start+'T00:00:00'))/DAY);
+  if(d<0)return 0;
+  return Math.min(12,Math.floor(d/7)+1);
+}
+function weekOfDate(s,date){
+  const d=Math.floor((new Date(date+'T00:00:00')-new Date(s.start+'T00:00:00'))/DAY);
+  return Math.max(1,Math.min(12,Math.floor(d/7)+1));
+}
+function weekState(s,n){
+  const its=KEYS(n),c=its.filter(k=>s.chk&&s.chk['w'+n+'_'+k]).length,cw=curWeek(s);
+  if(c===its.length)return 'full';
+  if(n<cw)return c?'part':'miss';
+  return c?'part':'';
+}
+function stats(s){
+  const cw=curWeek(s);let due=0,done=0,missing=0;
+  for(let n=1;n<=12;n++){
+    const its=KEYS(n),c=its.filter(k=>s.chk&&s.chk['w'+n+'_'+k]).length;
+    if(n<cw){due+=its.length;done+=c;missing+=its.length-c}else{due+=c;done+=c}
+  }
+  const comp=due?done/due:1;
+  const earn=(s.earn||[]).slice().sort((a,b)=>a.date<b.date?-1:1);
+  const total=earn.reduce((a,e)=>a+(+e.amount||0),0);
+  const goal=+s.goal||2000;
+  const first=earn.find(e=>+e.amount>0);
+  const gar=missing===0?'ok':missing<=2?'risk':'goal';
+  return{cw,comp,missing,total,goal,progress:Math.min(1,total/goal),reached:total>=goal,firstWeek:first?weekOfDate(s,first.date):null,gar,earn,
+    sent:Object.values(s.act||{}).reduce((a,x)=>a+(+x.sent||0),0)};
+}
+function cumulativeByWeek(s){
+  const out=[];let run=0;const earn=(s.earn||[]);
+  for(let n=1;n<=12;n++){
+    run=earn.filter(e=>weekOfDate(s,e.date)<=n).reduce((a,e)=>a+(+e.amount||0),0);
+    out.push(run);
+  }
+  return out;
+}
+
+/* ---------- estado y datos ---------- */
+const state={view:'resumen',sel:null,week:null,q:'',filter:'todos',tfilter:'todos',students:[],demo:false,ready:false,sync:'cargando'};
+let col=null,db=null,downloads=null;
+const pending={};
+const LS='seg-alumnos-v1';
+
+function setSync(v){state.sync=v;const el=$('#sync');if(!el)return;
+  const m={ok:['ok','Guardado y compartido'],local:['','Solo en este navegador'],cargando:['','Cargando…'],error:['err','No se pudo guardar']}[v]||['',''];
+  el.innerHTML='<span class="dot '+m[0]+'"></span>'+m[1]}
+
+function persist(s){
+  if(state.demo)return;
+  clearTimeout(pending[s.id]);
+  pending[s.id]=setTimeout(async()=>{
+    delete pending[s.id];
+    try{
+      if(col){await col.doc(s.id).set(JSON.parse(JSON.stringify(s)));setSync('ok')}
+      else{localStore();setSync('local')}
+    }catch(e){setSync('error')}
+  },450);
+}
+function localStore(){try{localStorage.setItem(LS,JSON.stringify(state.students))}catch(e){}}
+function localLoad(){try{return JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){return[]}}
+function applyRows(rows){
+  const map=new Map(rows.map(r=>[r.id,r]));
+  state.students.filter(x=>pending[x.id]).forEach(x=>map.set(x.id,x));
+  state.students=[...map.values()];
+  state.demo=false;
+  state.ready=true;render();
+}
+function toRows(snap){
+  const arr=Array.isArray(snap)?snap:(snap&&snap.docs)||[];
+  return arr.map(d=>{const data=typeof d.data==='function'?d.data():(d.data||d);return Object.assign({},data,{id:d.id||data.id})}).filter(r=>r&&r.id&&r.name);
+}
+async function boot(){
+  state.students=[];state.demo=false;state.ready=true;render();
+  try{
+    const c=window.claude;
+    if(c&&c.use){
+      downloads=await c.use('downloads').catch(()=>null);
+      db=await c.use('db').catch(()=>null);
+    }
+  }catch(e){}
+  if(db){
+    col=db.collection('students');
+    let got=false;
+    setTimeout(()=>{if(!got)fallbackLocal()},10000);
+    try{col.onSnapshot(snap=>{got=true;setSync('ok');applyRows(toRows(snap))},()=>{got=true;fallbackLocal()})}
+    catch(e){fallbackLocal()}
+  }else fallbackLocal();
+}
+function fallbackLocal(){col=null;setSync('local');applyRows(localLoad())}
+
+/* ---------- acciones ---------- */
+function mutate(s,fn){fn(s);persist(s);render()}
+function getS(id){return state.students.find(s=>s.id===id)}
+function addStudent(data){
+  const s=Object.assign({id:uid(),chk:{},earn:[],tests:[],act:{},notes:[],status:'activo',goal:2000},data);
+  if(state.demo){state.students=[];state.demo=false}
+  state.students.push(s);persist(s);if(!col)localStore();return s;
+}
+function toast(msg){
+  const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2200);
+}
+function modal(html,mount){
+  const l=$('#layer');l.innerHTML='<div class="overlay" id="ov"><div class="modal" role="dialog" aria-modal="true">'+html+'</div></div>';
+  $('#ov').addEventListener('mousedown',e=>{if(e.target.id==='ov')closeModal()});
+  if(mount)mount($('.modal'));
+  const f=$('.modal input,.modal textarea,.modal select');if(f)f.focus();
+}
+function closeModal(){$('#layer').innerHTML=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+function studentForm(s){
+  const v=s||{start:todayISO(),goal:2000,status:'activo'};
+  modal(`<h2>${s?'Editar alumno':'Nuevo alumno'}</h2>
+  <form class="f" id="sf">
+    <div class="two2"><label>Nombre<input name="name" required value="${esc(v.name||'')}" placeholder="Nombre y apellido"></label>
+    <label>Instagram<input name="handle" value="${esc(v.handle||'')}" placeholder="usuario sin @"></label></div>
+    <div class="two2"><label>Empieza el<input type="date" name="start" required value="${esc(v.start)}"></label>
+    <label>Meta en USD<input type="number" name="goal" min="1" value="${esc(v.goal)}"></label></div>
+    <div class="two2"><label>Nicho<input name="nicho" value="${esc(v.nicho||'')}" placeholder="Ej: finanzas, ventas"></label>
+    <label>País<input name="country" value="${esc(v.country||'')}"></label></div>
+    <label>Descripción corta<textarea name="desc" placeholder="Quién es, qué edita, qué busca, qué lo frena">${esc(v.desc||'')}</textarea></label>
+    <div class="two2"><label>Última llamada<input type="date" name="lastCall" value="${esc(v.lastCall||'')}"></label>
+    <label>Estado<select name="status">${Object.entries(STATUS).map(([k,t])=>`<option value="${k}" ${v.status===k?'selected':''}>${t}</option>`).join('')}</select></label></div>
+    <div class="row" style="justify-content:space-between;margin-top:6px">
+      <div>${s?'<button type="button" class="btn danger" id="del">Eliminar</button>':''}</div>
+      <div class="row"><button type="button" class="btn ghost" id="cn">Cancelar</button><button class="btn red">Guardar</button></div>
+    </div></form>`,m=>{
+    $('#cn',m).onclick=closeModal;
+    $('#sf',m).onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));
+      f.handle=f.handle.replace(/^@/,'').trim();f.goal=+f.goal||2000;
+      if(s){mutate(s,x=>Object.assign(x,f));closeModal();toast('Alumno actualizado')}
+      else{const n=addStudent(f);closeModal();location.hash='alumno-'+n.id;toast('Alumno añadido')}
+    };
+    if(s)$('#del',m).onclick=()=>{
+      modal(`<h2>Eliminar a ${esc(s.name)}</h2><p>Se borran sus ganancias, testimonios y notas. No se puede deshacer.</p>
+      <div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn ghost" id="no">Cancelar</button><button class="btn red" id="yes">Eliminar</button></div>`,mm=>{
+        $('#no',mm).onclick=closeModal;
+        $('#yes',mm).onclick=async()=>{
+          state.students=state.students.filter(x=>x.id!==s.id);
+          try{if(col)await col.doc(s.id).delete();else localStore()}catch(e){setSync('error')}
+          closeModal();location.hash='alumnos';render();toast('Alumno eliminado')};
+      });
+    };
+  });
+}
+function earnForm(s){
+  modal(`<h2>Registrar ganancia</h2><form class="f" id="ef">
+   <div class="two2"><label>Monto en USD<input type="number" name="amount" min="0" step="1" required></label>
+   <label>Fecha<input type="date" name="date" value="${todayISO()}" required></label></div>
+   <label>Cliente<input name="client" placeholder="Quién le pagó"></label>
+   <label>Tipo<select name="kind">${EKIND.map(k=>`<option>${k}</option>`).join('')}</select></label>
+   <div class="row" style="justify-content:flex-end"><button type="button" class="btn ghost" id="cn">Cancelar</button><button class="btn red">Guardar</button></div></form>`,m=>{
+    $('#cn',m).onclick=closeModal;
+    $('#ef',m).onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));
+      mutate(s,x=>{x.earn=x.earn||[];x.earn.push({id:uid(),date:f.date,amount:+f.amount,client:f.client,kind:f.kind})});
+      closeModal();const st=stats(s);toast(st.reached?'¡Meta alcanzada!':'Ganancia registrada')};
+  });
+}
+function testForm(sid){
+  const opts=state.students.filter(x=>!x.demo||state.demo).map(x=>`<option value="${x.id}" ${x.id===sid?'selected':''}>${esc(x.name)}</option>`).join('');
+  modal(`<h2>Nuevo testimonio</h2><form class="f" id="tf">
+   <label>Alumno<select name="sid">${opts}</select></label>
+   <div class="two2"><label>Formato<select name="kind">${TKIND.map(k=>`<option>${k}</option>`).join('')}</select></label>
+   <label>Fecha<input type="date" name="date" value="${todayISO()}"></label></div>
+   <label>Lo que dijo (o dónde está el video o la captura)<textarea name="text" required></textarea></label>
+   <label style="display:flex;flex-direction:row;gap:8px;align-items:center"><input type="checkbox" name="ok" style="width:auto"> Tengo permiso para publicarlo</label>
+   <div class="row" style="justify-content:flex-end"><button type="button" class="btn ghost" id="cn">Cancelar</button><button class="btn red">Guardar</button></div></form>`,m=>{
+    $('#cn',m).onclick=closeModal;
+    $('#tf',m).onsubmit=e=>{e.preventDefault();const fd=new FormData(e.target);const s=getS(fd.get('sid'));if(!s)return;
+      mutate(s,x=>{x.tests=x.tests||[];x.tests.push({id:uid(),date:fd.get('date'),kind:fd.get('kind'),text:fd.get('text'),ok:!!fd.get('ok')})});
+      closeModal();toast('Testimonio guardado')};
+  });
+}
+
+/* ---------- gráficas ---------- */
+function ring(p,size,label,sub){
+  const r=size/2-8,c=2*Math.PI*r;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${esc(label)}">
+  <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a5b"/><stop offset="1" stop-color="#e0283a"/></linearGradient></defs>
+  <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="#241b1e" stroke-width="9"/>
+  <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="url(#rg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p)}" transform="rotate(-90 ${size/2} ${size/2})" style="transition:stroke-dashoffset .8s"/>
+  <text x="50%" y="${sub?'46%':'52%'}" text-anchor="middle" style="fill:var(--text);font:700 ${size/4.6}px var(--display)">${esc(label)}</text>
+  ${sub?`<text x="50%" y="64%" text-anchor="middle" style="font-size:11px">${esc(sub)}</text>`:''}</svg>`;
+}
+function lineChart(series,goal,opt){
+  const W=640,H=250,L=48,R=16,T=14,B=30;
+  const maxData=Math.max(0,...series.flatMap(s=>s.map(p=>p.y)));
+  const ymax=Math.ceil(Math.max(goal||0,maxData)*1.08/500)*500||500;
+  const x=n=>L+(n-1)/11*(W-L-R),y=v=>T+(1-v/ymax)*(H-T-B);
+  let g='';
+  for(let i=0;i<=4;i++){const v=ymax*i/4;g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#2b2125" stroke-width="1"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${usd(v)}</text>`}
+  for(let n=1;n<=12;n++)g+=`<text x="${x(n)}" y="${H-8}" text-anchor="middle" ${n===4?'style="fill:var(--warn)"':''}>${n}</text>`;
+  g+=`<line x1="${x(4.5)}" x2="${x(4.5)}" y1="${T}" y2="${H-B}" stroke="#6b5018" stroke-dasharray="3 4"/><text x="${x(4.5)+6}" y="${T+10}" style="fill:var(--warn)">acción →</text>`;
+  if(goal)g+=`<line x1="${L}" x2="${W-R}" y1="${y(goal)}" y2="${y(goal)}" stroke="#f7f1f1" stroke-dasharray="5 5" opacity=".5"/><text x="${L+6}" y="${y(goal)-6}" style="fill:var(--text)">Meta ${usd(goal)}</text>`;
+  const cols=['#e0283a','#f6b73c','#41d392','#7aa2ff','#c58bff','#ff8a5b'];
+  series.forEach((s,i)=>{
+    if(!s.length)return;
+    const d=s.map((p,j)=>(j?'L':'M')+x(p.x).toFixed(1)+' '+y(p.y).toFixed(1)).join(' ');
+    const col=opt&&opt.color||cols[i%cols.length];
+    if(opt&&opt.area){const last=s[s.length-1],first=s[0];g+=`<path d="${d} L${x(last.x)} ${y(0)} L${x(first.x)} ${y(0)}Z" fill="url(#ar)" opacity=".9"/>`}
+    g+=`<path d="${d}" fill="none" stroke="${col}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const e=s[s.length-1];g+=`<circle cx="${x(e.x)}" cy="${y(e.y)}" r="5" fill="${col}" stroke="#060506" stroke-width="2"/>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(opt&&opt.label||'Gráfica de ingresos')}"><defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0283a" stop-opacity=".45"/><stop offset="1" stop-color="#e0283a" stop-opacity="0"/></linearGradient></defs>${g}</svg>`;
+}
+function scatter(pts,goal){
+  const W=640,H=270,L=52,R=16,T=14,B=38;
+  const ymax=Math.ceil(Math.max(goal,...pts.map(p=>p.y))*1.08/500)*500;
+  const x=v=>L+v*(W-L-R),y=v=>T+(1-v/ymax)*(H-T-B);
+  let g='';
+  for(let i=0;i<=4;i++){const v=ymax*i/4;g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#2b2125"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${usd(v)}</text>`}
+  for(let i=0;i<=4;i++)g+=`<text x="${x(i/4)}" y="${H-18}" text-anchor="middle">${i*25}%</text>`;
+  g+=`<text x="${(L+W-R)/2}" y="${H-3}" text-anchor="middle">Cumplimiento de pasos</text>`;
+  g+=`<line x1="${L}" x2="${W-R}" y1="${y(goal)}" y2="${y(goal)}" stroke="#f7f1f1" stroke-dasharray="5 5" opacity=".5"/>`;
+  pts.forEach(p=>{g+=`<circle cx="${x(p.x)}" cy="${y(p.y)}" r="8" fill="${p.y>=goal?'#41d392':'#e0283a'}" fill-opacity=".85" stroke="#060506" stroke-width="2"><title>${esc(p.name)}: ${usd(p.y)}, ${pct(p.x)}</title></circle>`});
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Cumplimiento contra ganancias">${g}</svg>`;
+}
+
+/* ---------- vistas ---------- */
+function garPill(g){return g==='ok'?'<span class="pill good">Garantía en pie</span>':g==='risk'?'<span class="pill warn">Garantía en riesgo</span>':'<span class="pill bad">Solo meta</span>'}
+function statusPill(s){return `<span class="pill ${s==='activo'?'good':s==='pausado'?'warn':''}">${STATUS[s]||s}</span>`}
+function exPill(s){return s.demo?'<span class="pill ex">Ejemplo</span>':''}
+
+function viewResumen(){
+  const S=state.students,A=S.filter(s=>s.status==='activo');
+  const st=S.map(s=>({s,x:stats(s)}));
+  const total=st.reduce((a,o)=>a+o.x.total,0);
+  const reached=st.filter(o=>o.x.reached).length;
+  const comp=st.length?st.reduce((a,o)=>a+o.x.comp,0)/st.length:0;
+  const tests=S.reduce((a,s)=>a+(s.tests||[]).length,0);
+  const series=[];const pts=[];
+  for(let n=1;n<=12;n++){const eligible=st.filter(o=>o.x.cw>=n||o.s.status==='terminado');if(!eligible.length)break;
+    const avg=eligible.reduce((a,o)=>a+cumulativeByWeek(o.s)[n-1],0)/eligible.length;pts.push({x:n,y:avg})}
+  series.push(pts);
+  const attention=[];const welcome=`<div class="card" style="text-align:center;padding:40px 20px;margin-bottom:16px"><h2 style="font-family:var(--display);font-size:28px">Aquí aparecerán tus alumnos</h2><p style="color:var(--muted);margin:8px 0 18px">Añade al primero para empezar a seguir su checklist, sus ganancias y sus testimonios.</p><button class="btn red" data-act="new">+ Añadir mi primer alumno</button></div>`;
+  st.filter(o=>o.s.status==='activo').forEach(({s,x})=>{
+    {const d=daysSince(s.lastCall||s.start);if(x.cw>=1&&d>=8)attention.push({s,tone:'warn',t:s.lastCall?'Sin llamada hace '+d+' días':'Aún sin llamada registrada',sub:'Agendar la llamada semanal'})}
+    if(x.cw>=4&&!(s.chk&&s.chk.w4_entregable))attention.push({s,tone:'bad',t:'Aún no contacta a su primer cliente potencial',sub:'Debía hacerlo al terminar la semana 4'});
+    if(x.missing>=3)attention.push({s,tone:'bad',t:`Le faltan ${x.missing} pasos`,sub:'Su garantía pasó a solo meta'});
+    else if(x.missing>0)attention.push({s,tone:'warn',t:`Le faltan ${x.missing} paso${x.missing>1?'s':''}`,sub:'La garantía está en riesgo'});
+    if(x.cw>=7&&x.total===0)attention.push({s,tone:'warn',t:'Sin primer cobro en la semana '+x.cw,sub:'Revisar mensajes y pruebas gratis'});
+    if(x.total>0&&!(s.tests||[]).length)attention.push({s,tone:'good',t:'Ya cobró: pedir testimonio',sub:usd(x.total)+' ganados'});
+  });
+  return `
+  <div class="top"><div><h1>Alumnos <em>1 a 1</em></h1><p>${A.length} alumno${A.length===1?'':'s'} activo${A.length===1?'':'s'} · semana de hoy: ${fdate(todayISO())}</p></div>
+    <div class="row"><button class="btn" data-act="export">Exportar CSV</button><button class="btn red" data-act="new">+ Nuevo alumno</button></div></div>
+  ${state.demo?`<div class="banner"><span><b>Vista de ejemplo.</b> Estos alumnos son inventados para que veas cómo funciona. Al añadir tu primer alumno real, desaparecen.</span><button class="btn red sm" data-act="new">Añadir mi primer alumno</button></div>`:''}
+  ${!S.length?welcome:''}
+  <div class="grid kpis">
+    <div class="card kpi hot"><h3>Ganado por alumnos</h3><div class="v num">${usd(total)}</div><div class="s">${st.length?'Promedio '+usd(total/st.length)+' por alumno':'Sin datos'}</div></div>
+    <div class="card kpi"><h3>Llegaron a la meta</h3><div class="v num">${reached}<span style="font-size:18px;color:var(--muted)"> / ${st.length}</span></div><div class="s">${st.length?pct(reached/st.length)+' de la cohorte':''}</div></div>
+    <div class="card kpi"><h3>Cumplimiento medio</h3><div class="v num">${pct(comp)}</div><div class="s">Pasos hechos sobre los que tocaban</div></div>
+    <div class="card kpi"><h3>Garantía en pie</h3><div class="v num">${st.filter(o=>o.x.gar==='ok').length}</div><div class="s">${st.filter(o=>o.x.gar==='goal').length} ya solo con meta</div></div>
+    <div class="card kpi"><h3>Testimonios</h3><div class="v num">${tests}</div><div class="s">${S.reduce((a,s)=>a+(s.tests||[]).filter(t=>t.ok).length,0)} con permiso</div></div>
+  </div>
+  <div class="grid two">
+    <div class="card"><h3>Ganancia acumulada promedio por semana del programa</h3>${pts.length?lineChart(series,2000,{area:true,color:'#e0283a',label:'Ganancia acumulada promedio por semana'}):'<div class="empty">Aún no hay datos.</div>'}
+      <p class="note">Cada punto es el promedio de los alumnos que ya llegaron a esa semana. La línea punteada es la meta de $2,000.</p></div>
+    <div class="card"><h3>Atención hoy</h3>${attention.length?`<div class="list">${attention.slice(0,7).map(a=>`<div class="li"><div class="t"><b>${esc(a.s.name)}</b><small>${esc(a.t)} · ${esc(a.sub)}</small></div><button class="btn sm" data-go="alumno-${a.s.id}">Abrir</button></div>`).join('')}</div>`:'<div class="empty">Todo al día. Nadie necesita atención.</div>'}</div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Avance hacia la meta</h3><div class="bars">${st.slice().sort((a,b)=>b.x.total-a.x.total).map(({s,x})=>`<div class="br"><span>${esc(s.name)}</span><div class="bar"><i style="width:${x.progress*100}%"></i></div><span class="num">${usd(x.total)}</span></div>`).join('')||'<div class="empty">Sin alumnos.</div>'}</div></div>`;
+}
+
+function viewAlumnos(){
+  const q=state.q.toLowerCase();
+  let list=state.students.filter(s=>(state.filter==='todos'||s.status===state.filter)&&(!q||(s.name+' '+(s.handle||'')+' '+(s.nicho||'')).toLowerCase().includes(q)));
+  return `<div class="top"><div><h1>Mis <em>alumnos</em></h1><p>Abre un caso para ver checklist, ganancias y testimonios.</p></div><button class="btn red" data-act="new">+ Nuevo alumno</button></div>
+  ${state.demo?'<div class="banner"><span><b>Vista de ejemplo.</b> Añade tu primer alumno real para empezar.</span></div>':''}
+  <div class="tools"><input id="q" type="search" placeholder="Buscar por nombre, usuario o nicho" value="${esc(state.q)}" aria-label="Buscar alumno">
+    <div class="chips">${['todos','activo','pausado','terminado'].map(f=>`<button class="chip ${state.filter===f?'on':''}" data-filter="${f}">${f==='todos'?'Todos':STATUS[f]}</button>`).join('')}</div></div>
+  <div class="grid cards">${list.map(s=>{const x=stats(s);return `
+    <button class="card scard" data-go="alumno-${s.id}">
+      <div class="h"><span class="avatar">${esc(initials(s.name))}</span><div><b>${esc(s.name)}</b><small>${s.handle?'@'+esc(s.handle):'Sin usuario'} · ${esc(s.nicho||'Sin nicho')}</small></div></div>
+      ${s.desc?`<p class="clamp">${esc(s.desc)}</p>`:''}
+      <div class="row">${statusPill(s.status)}${garPill(x.gar)}</div>
+      <div class="meta"><span>Última llamada</span><b>${agoTxt(s.lastCall)}</b></div>
+      <div><div class="meta"><span>Semana <b class="num">${x.cw||'—'}</b> de 12</span><span><b class="num">${usd(x.total)}</b> de ${usd(x.goal)}</span></div><div class="bar" style="margin-top:6px"><i style="width:${x.progress*100}%"></i></div></div>
+      <div class="meta"><span>Cumplimiento <b class="num">${pct(x.comp)}</b></span>${x.reached?'<span class="pill gold">Meta alcanzada</span>':`<span>${x.firstWeek?'Primer cobro en semana '+x.firstWeek:'Sin cobros aún'}</span>`}</div>
+    </button>`}).join('')||(state.students.length?'<div class="empty" style="grid-column:1/-1">No hay alumnos con ese filtro.</div>':'<div class="empty" style="grid-column:1/-1">Todavía no hay alumnos. Usa «Nuevo alumno» para añadir el primero.</div>')}</div>`;
+}
+
+function viewAlumno(id){
+  const s=getS(id);
+  if(!s)return `<button class="back" data-go="alumnos">← Volver</button><div class="empty">No encuentro a ese alumno.</div>`;
+  const x=stats(s);const wk=state.week&&state.week.id===id?state.week.n:(x.cw||1);
+  const keys=KEYS(wk);const cum=cumulativeByWeek(s);
+  const series=[cum.slice(0,Math.max(x.cw,1)).map((y,i)=>({x:i+1,y}))];
+  const act=s.act||{};
+  return `<button class="back" data-go="alumnos">← Todos los alumnos</button>
+  <div class="card" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:space-between">
+    <div class="row" style="gap:16px"><span class="avatar lg">${esc(initials(s.name))}</span>
+      <div><h1 style="font-family:var(--display);font-size:30px;line-height:1.1">${esc(s.name)}</h1>
+      <p style="color:var(--muted)">${s.handle?'@'+esc(s.handle)+' · ':''}${esc(s.nicho||'Sin nicho')}${s.country?' · '+esc(s.country):''} · empezó el ${fdate(s.start)}</p>
+      ${s.desc?`<p style="margin-top:6px;max-width:560px">${esc(s.desc)}</p>`:'<p style="margin-top:6px;color:var(--muted)">Sin descripción. Pulsa Editar para añadir una.</p>'}
+      <div class="row" style="margin-top:8px">${statusPill(s.status)}${garPill(x.gar)}${x.reached?'<span class="pill gold">Meta alcanzada</span>':''}${exPill(s)}</div></div></div>
+    <div class="row" style="gap:20px">${ring(x.progress,118,usd(x.total),'de '+usd(x.goal))}
+      <div class="row" style="gap:6px;flex-direction:column;align-items:flex-start"><button class="btn sm" data-act="edit">Editar</button><button class="btn sm red" data-act="earn">+ Ganancia</button></div></div>
+  </div>
+
+  <div class="grid kpis" style="margin-top:16px">
+    <div class="card kpi"><h3>Semana</h3><div class="v num">${x.cw||'—'}<span style="font-size:18px;color:var(--muted)"> / 12</span></div><div class="s">${x.cw===0?'Aún no empieza':x.cw<=4?'Fase de preparación':'Fase de acción'}</div></div>
+    <div class="card kpi"><h3>Cumplimiento</h3><div class="v num">${pct(x.comp)}</div><div class="s">${x.missing?x.missing+' paso'+(x.missing>1?'s':'')+' pendiente'+(x.missing>1?'s':''):'Todo al pie de la letra'}</div></div>
+    <div class="card kpi"><h3>Falta para la meta</h3><div class="v num">${usd(Math.max(0,x.goal-x.total))}</div><div class="s">Meta de ${usd(x.goal)}</div></div>
+    <div class="card kpi"><h3>Última llamada</h3><div class="v num" style="font-size:26px">${s.lastCall?fdate(s.lastCall):'—'}</div><div class="s">${agoTxt(s.lastCall)} · <a href="#" data-act="call" style="color:var(--red)">registrar hoy</a></div></div>
+    <div class="card kpi"><h3>Primer cobro</h3><div class="v num">${x.firstWeek?'Sem. '+x.firstWeek:'—'}</div><div class="s">${x.firstWeek?'del programa':'Todavía sin cobrar'}</div></div>
+  </div>
+
+  <div class="card"><h3>Programa de 12 semanas</h3>
+    <div class="ruler">${WEEKS.map((w,i)=>{const n=i+1;const st=weekState(s,n);return `<button class="${n<=4?'prep':'act'} ${st} ${n===x.cw?'cur':''} ${n===wk?'sel':''}" data-week="${n}" aria-label="Semana ${n}: ${esc(w.t)}"><b class="num">${n}</b></button>`}).join('')}</div>
+    <div class="ruler-key"><span>Semanas 1 a 4 · dejar todo listo</span><span>Semanas 5 a 12 · acción</span></div>
+    <div style="margin-top:18px"><div class="row" style="justify-content:space-between"><h2 style="font-size:20px">Semana ${wk}: ${esc(WEEKS[wk-1].t)}</h2>${wk===x.cw?'<span class="pill gold">Esta semana</span>':''}</div>
+    <div class="chk">${keys.map(k=>{const on=s.chk&&s.chk['w'+wk+'_'+k];return `<label class="${on?'done':''}"><input type="checkbox" data-chk="w${wk}_${k}" ${on?'checked':''}><span class="box">${IC.tick}</span><span><b style="font-weight:500">${esc(LABEL(wk,k))}</b><small>${HINT[k]}</small></span></label>`}).join('')}</div>
+    ${wk===4?'<div class="insight">Hito de la semana 4: al terminar, el alumno ya contactó a su primer cliente potencial. Sin esto no pasa a la fase de acción.</div>':''}</div>
+  </div>
+
+  <div class="grid two" style="margin-top:16px">
+    <div class="card"><h3>Ganancias</h3>
+      ${x.total>0?lineChart(series,x.goal,{area:true,color:'#e0283a',label:'Ganancia acumulada del alumno'}):'<div class="empty">Todavía no hay cobros registrados.</div>'}
+      <div class="list" style="margin-top:8px">${x.earn.slice().reverse().map(e=>`<div class="li"><div class="t"><b class="num">${usd(e.amount)}</b> · ${esc(e.client||'Cliente')}<small>${fdate(e.date)} · ${esc(e.kind||'')} · semana ${weekOfDate(s,e.date)}</small></div><button class="btn sm ghost" data-delearn="${e.id}" aria-label="Quitar ganancia">Quitar</button></div>`).join('')}</div></div>
+    <div class="card"><h3>Actividad semanal</h3>
+      <div class="scroll"><table><thead><tr><th>Sem.</th><th>Enviados</th><th>Respuestas</th><th>Pruebas</th><th>Clientes</th></tr></thead><tbody>
+      ${[4,5,6,7,8,9,10,11,12].filter(n=>n<=Math.max(x.cw,4)).map(n=>{const a=act['w'+n]||{};return `<tr><td>${n}</td>${['sent','replies','trials','clients'].map(f=>`<td><input type="number" min="0" data-act-w="${n}" data-f="${f}" value="${a[f]??''}" aria-label="${f} semana ${n}"></td>`).join('')}</tr>`}).join('')}
+      </tbody></table></div><p class="note">Se llena desde la semana 4, cuando empieza el contacto.</p></div>
+  </div>
+
+  <div class="grid two" style="margin-top:16px">
+    <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:12px"><h3 style="margin:0">Testimonios</h3><button class="btn sm" data-act="test">+ Añadir</button></div>
+      ${(s.tests||[]).length?(s.tests||[]).map(t=>`<div class="quote" style="margin-bottom:10px"><q>${esc(t.text)}</q><div class="row"><span class="pill">${esc(t.kind)}</span><span class="pill ${t.ok?'good':'warn'}">${t.ok?'Con permiso':'Sin permiso aún'}</span><span class="note" style="margin:0">${fdate(t.date)}</span><button class="btn sm ghost" data-deltest="${t.id}">Quitar</button></div></div>`).join(''):'<div class="empty">Sin testimonios todavía.</div>'}</div>
+    <div class="card"><h3>Notas de las llamadas</h3>
+      <form class="row" id="nf" style="flex-wrap:nowrap"><input name="t" placeholder="Qué pasó en la llamada" style="flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px" aria-label="Nueva nota"><button class="btn red sm">Guardar</button></form>
+      <div class="list" style="margin-top:8px">${(s.notes||[]).slice().reverse().map(n=>`<div class="li"><div class="t">${esc(n.text)}<small>${fdate(n.date)}</small></div><button class="btn sm ghost" data-delnote="${n.id}">Quitar</button></div>`).join('')||'<div class="empty">Sin notas.</div>'}</div></div>
+  </div>`;
+}
+
+function viewTestimonios(){
+  const all=state.students.flatMap(s=>(s.tests||[]).map(t=>Object.assign({},t,{s})));
+  const list=all.filter(t=>state.tfilter==='todos'||(state.tfilter==='permiso'?t.ok:state.tfilter==='sin'?!t.ok:t.kind===state.tfilter)).sort((a,b)=>a.date<b.date?1:-1);
+  const without=state.students.filter(s=>stats(s).total>0&&!(s.tests||[]).length);
+  const fl=[['todos','Todos'],['permiso','Con permiso'],['sin','Sin permiso'],...TKIND.map(k=>[k,k])];
+  return `<div class="top"><div><h1>Muro de <em>testimonios</em></h1><p>${all.length} en total · ${all.filter(t=>t.ok).length} listos para publicar</p></div><button class="btn red" data-act="test">+ Nuevo testimonio</button></div>
+  ${without.length?`<div class="banner"><span><b>Pídeselo a:</b> ${without.map(s=>esc(s.name)).join(', ')}. Ya cobraron y todavía no tienen testimonio.</span></div>`:''}
+  <div class="tools"><div class="chips">${fl.map(([k,l])=>`<button class="chip ${state.tfilter===k?'on':''}" data-tfilter="${k}">${l}</button>`).join('')}</div></div>
+  <div class="grid three">${list.map(t=>`<div class="quote"><q>${esc(t.text)}</q><div class="row" style="justify-content:space-between"><div><b>${esc(t.s.name)}</b><div class="note" style="margin:0">${fdate(t.date)}</div></div>
+    <div class="row"><span class="pill">${esc(t.kind)}</span><span class="pill ${t.ok?'good':'warn'}">${t.ok?'Con permiso':'Sin permiso'}</span></div></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm" data-copy="${t.id}">Copiar</button><button class="btn sm ghost" data-go="alumno-${t.s.id}">Ver caso</button></div></div>`).join('')||'<div class="empty" style="grid-column:1/-1">No hay testimonios con ese filtro.</div>'}</div>`;
+}
+
+function viewAnalitica(){
+  const st=state.students.map(s=>({s,x:stats(s)}));
+  const goal=2000;
+  const high=st.filter(o=>o.x.comp>=.9),low=st.filter(o=>o.x.comp<.9);
+  const avg=a=>a.length?a.reduce((t,o)=>t+o.x.total,0)/a.length:0;
+  const A=Object.values;
+  const sum=f=>state.students.reduce((a,s)=>a+Object.values(s.act||{}).reduce((b,x)=>b+(+x[f]||0),0),0);
+  const sent=sum('sent'),rep=sum('replies'),tri=sum('trials'),cli=sum('clients');
+  const fw=st.map(o=>o.x.firstWeek).filter(Boolean);
+  const hist=Array.from({length:12},(_,i)=>fw.filter(w=>w===i+1).length);
+  const hmax=Math.max(1,...hist);
+  const fAvg=fw.length?fw.reduce((a,b)=>a+b,0)/fw.length:0;
+  const rate=(a,b)=>b?pct(a/b):'—';
+  const pts=st.filter(o=>o.x.cw>=2).map(o=>({x:o.x.comp,y:o.x.total,name:o.s.name}));
+  const series=[];
+  for(let n=1;n<=12;n++){}
+  const byNicho={};st.forEach(o=>{const k=(o.s.nicho||'Sin nicho');(byNicho[k]=byNicho[k]||[]).push(o)});
+  const nich=Object.entries(byNicho).map(([k,a])=>({k,n:a.length,avg:avg(a)})).sort((a,b)=>b.avg-a.avg);
+  const nmax=Math.max(1,...nich.map(n=>n.avg));
+  let insight='';
+  if(high.length&&low.length)insight=`Los alumnos que cumplen al menos el 90% ganan en promedio ${usd(avg(high))}; los que cumplen menos, ${usd(avg(low))}.`;
+  else if(st.length)insight='Cuando haya alumnos con cumplimiento alto y bajo, aquí verás la diferencia en ganancias.';
+  return `<div class="top"><div><h1><em>Analítica</em> de la cohorte</h1><p>Qué está funcionando y dónde se atoran los alumnos.</p></div><button class="btn" data-act="export">Exportar CSV</button></div>
+  ${state.demo?'<div class="banner"><span><b>Vista de ejemplo.</b> Las cifras vienen de alumnos inventados.</span></div>':''}
+  <div class="grid two">
+    <div class="card"><h3>Cumplimiento contra ganancias</h3>${pts.length?scatter(pts,goal):'<div class="empty">Hace falta al menos un alumno en la semana 2.</div>'}
+      ${insight?`<div class="insight">${insight}</div>`:''}<p class="note">Verde: ya llegó a la meta. Rojo: todavía no.</p></div>
+    <div class="card"><h3>Embudo de contacto</h3><div class="funnel">
+      ${[['Mensajes enviados',sent,sent],['Respuestas',rep,sent],['Pruebas gratis',tri,sent],['Clientes cerrados',cli,sent]].map(([l,v,b])=>`<div class="fr"><div><span>${l}</span><b class="num">${v}</b></div><div class="bar" style="display:block"><i style="width:${b?v/b*100:0}%"></i></div></div>`).join('')}
+      </div><p class="note">Respuesta: <b>${rate(rep,sent)}</b> · Prueba sobre respuesta: <b>${rate(tri,rep)}</b> · Cierre sobre prueba: <b>${rate(cli,tri)}</b></p></div>
+  </div>
+  <div class="grid three" style="margin-top:16px">
+    <div class="card"><h3>Semana del primer cobro</h3><div class="big num">${fw.length?'Semana '+fAvg.toFixed(1):'—'}</div><p class="note" style="margin:0 0 10px">en promedio · ${fw.length} de ${st.length} ya cobraron</p>
+      <div style="display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end;height:90px">${hist.map((h,i)=>`<div title="Semana ${i+1}: ${h}" style="display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;height:100%"><div style="width:100%;height:${h/hmax*100}%;min-height:${h?4:1}px;border-radius:4px 4px 0 0;background:${h?(i<4?'var(--warn)':'var(--red)'):'#241b1e'}"></div><span style="font-size:10px;color:var(--muted)">${i+1}</span></div>`).join('')}</div></div>
+    <div class="card"><h3>Meta alcanzada</h3><div style="display:flex;justify-content:center">${ring(st.length?st.filter(o=>o.x.reached).length/st.length:0,150,st.filter(o=>o.x.reached).length+'/'+st.length,'llegaron a $2,000')}</div></div>
+    <div class="card"><h3>Ganancia media por nicho</h3><div class="bars">${nich.map(n=>`<div class="br"><span title="${esc(n.k)}">${esc(n.k)}</span><div class="bar"><i style="width:${n.avg/nmax*100}%"></i></div><span class="num">${usd(n.avg)}</span></div>`).join('')||'<div class="empty">Sin datos.</div>'}</div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Garantía por alumno</h3><div class="grid" style="grid-template-columns:repeat(3,1fr);text-align:center">
+    ${[['ok','En pie','good'],['risk','En riesgo','warn'],['goal','Solo meta','bad']].map(([k,l,c])=>`<div><div class="big num">${st.filter(o=>o.x.gar===k).length}</div><span class="pill ${c}">${l}</span></div>`).join('')}</div>
+    <p class="note">Regla provisional: en pie si no falta ningún paso, en riesgo si faltan 1 o 2, solo meta si faltan 3 o más. Joe puede cambiar este criterio.</p></div>`;
+}
+
+/* ---------- render ---------- */
+function render(){
+  const v=state.view;
+  const nav=[['resumen','Resumen',IC.home],['alumnos','Alumnos',IC.users],['testimonios','Testimonios',IC.quote],['analitica','Analítica',IC.chart]];
+  $('#nav').innerHTML=nav.map(([k,l,i])=>`<a href="#${k}" class="${v===k||(v==='alumno'&&k==='alumnos')?'on':''}">${i}<span>${l}</span></a>`).join('');
+  setSync(state.sync);
+  const m=$('#main');const qFocus=document.activeElement&&document.activeElement.id==='q';
+  m.innerHTML=v==='resumen'?viewResumen():v==='alumnos'?viewAlumnos():v==='testimonios'?viewTestimonios():v==='analitica'?viewAnalitica():viewAlumno(state.sel);
+  if(qFocus){const q=$('#q');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}}
+}
+function route(){
+  const h=(location.hash||'#resumen').slice(1);
+  if(h.startsWith('alumno-')){state.view='alumno';state.sel=h.slice(7)}
+  else state.view=['resumen','alumnos','testimonios','analitica'].includes(h)?h:'resumen';
+  render();window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+
+/* ---------- eventos ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-go],[data-act],[data-filter],[data-tfilter],[data-week],[data-copy],[data-delearn],[data-deltest],[data-delnote]');
+  if(!t)return;
+  const s=state.view==='alumno'?getS(state.sel):null;
+  if(t.dataset.go){location.hash=t.dataset.go;return}
+  if(t.dataset.filter){state.filter=t.dataset.filter;render();return}
+  if(t.dataset.tfilter){state.tfilter=t.dataset.tfilter;render();return}
+  if(t.dataset.week){state.week={id:state.sel,n:+t.dataset.week};render();return}
+  if(t.dataset.act==='new'){studentForm();return}
+  if(t.dataset.act==='edit'&&s){studentForm(s);return}
+  if(t.dataset.act==='call'&&s){e.preventDefault();mutate(s,x=>{x.lastCall=todayISO()});toast('Llamada de hoy registrada');return}
+  if(t.dataset.act==='earn'&&s){earnForm(s);return}
+  if(t.dataset.act==='test'){testForm(s?s.id:null);return}
+  if(t.dataset.act==='export'){exportCSV();return}
+  if(t.dataset.copy){
+    const tt=state.students.flatMap(x=>(x.tests||[]).map(y=>Object.assign({},y,{s:x}))).find(y=>y.id===t.dataset.copy);
+    if(tt){const txt='“'+tt.text+'” — '+tt.s.name;
+      (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Copiado')).catch(()=>toast('No se pudo copiar. Selecciona el texto a mano.'))}
+    return}
+  if(s&&t.dataset.delearn){mutate(s,x=>{x.earn=x.earn.filter(y=>y.id!==t.dataset.delearn)});return}
+  if(s&&t.dataset.deltest){mutate(s,x=>{x.tests=x.tests.filter(y=>y.id!==t.dataset.deltest)});return}
+  if(s&&t.dataset.delnote){mutate(s,x=>{x.notes=x.notes.filter(y=>y.id!==t.dataset.delnote)});return}
+});
+document.addEventListener('change',e=>{
+  const c=e.target;const s=getS(state.sel);
+  if(c.dataset&&c.dataset.chk&&s){mutate(s,x=>{x.chk=x.chk||{};if(c.checked)x.chk[c.dataset.chk]=true;else delete x.chk[c.dataset.chk]});
+    const st=stats(s);if(st.missing===0&&c.checked&&/_entregable$/.test(c.dataset.chk)&&c.dataset.chk==='w4_entregable')toast('Hito de la semana 4 cumplido')}
+  if(c.dataset&&c.dataset.actW&&s){mutate(s,x=>{x.act=x.act||{};const k='w'+c.dataset.actW;x.act[k]=x.act[k]||{};x.act[k][c.dataset.f]=c.value===''?0:+c.value})}
+});
+document.addEventListener('input',e=>{if(e.target.id==='q'){state.q=e.target.value;render()}});
+document.addEventListener('submit',e=>{
+  if(e.target.id==='nf'){e.preventDefault();const s=getS(state.sel);const v=new FormData(e.target).get('t').trim();if(s&&v)mutate(s,x=>{x.notes=x.notes||[];x.notes.push({id:uid(),date:todayISO(),text:v})})}
+});
+
+/* ---------- exportar ---------- */
+function exportCSV(){
+  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const rows=[['Alumno','Usuario','Nicho','Inicio','Estado','Semana','Cumplimiento','Garantía','Ganado USD','Meta USD','Semana primer cobro','Testimonios','Última llamada','Descripción']];
+  state.students.forEach(s=>{const x=stats(s);rows.push([s.name,s.handle,s.nicho,s.start,STATUS[s.status],x.cw,Math.round(x.comp*100)+'%',{ok:'En pie',risk:'En riesgo',goal:'Solo meta'}[x.gar],x.total,x.goal,x.firstWeek||'',(s.tests||[]).length,s.lastCall||'',s.desc||''])});
+  rows.push([]);rows.push(['Ganancias']);rows.push(['Alumno','Fecha','Monto USD','Cliente','Tipo']);
+  state.students.forEach(s=>(s.earn||[]).forEach(e=>rows.push([s.name,e.date,e.amount,e.client,e.kind])));
+  const csv=rows.map(r=>r.map(q).join(',')).join('\n');
+  const done=()=>toast('CSV listo');
+  const copy=()=>{(navigator.clipboard?navigator.clipboard.writeText(csv):Promise.reject()).then(()=>toast('Descarga no disponible. CSV copiado')).catch(()=>toast('No se pudo exportar desde aquí'))};
+  if(!downloads){try{const u=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));const l=document.createElement('a');l.href=u;l.download='alumnos-1-a-1.csv';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);return done()}catch(e){return copy()}}
+  downloads.save({filename:'seguimiento-alumnos.csv',data:csv}).then(done).catch(()=>downloads.save({filename:'seguimiento-alumnos.csv',data:new Blob([csv],{type:'text/csv'})}).then(done).catch(copy));
+}
+
+route();boot();
+</script>
+</body>
+</html>
