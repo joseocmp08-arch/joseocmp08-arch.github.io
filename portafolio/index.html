@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JoeEditor | Portafolio</title>
+<meta name="description" content="Joe, editor de videos cortos para creadores y marcas personales. Reels, TikToks y Shorts con ritmo, subtítulos y ganchos que retienen.">
+<meta property="og:title" content="JoeEditor | Editor de videos">
+<meta property="og:image" content="assets/img/logo-tigre.jpg">
+<link rel="icon" href="assets/img/logo-tigre.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: seguro, directo, de creador — habla como Joe en cámara
+   IDEA: la página se comporta como una línea de tiempo de edición (playhead, timecode, clips)
+   PICTURE: celular reproduciendo un reel sobre el tigre rojo de la marca
+   COLOUR and TYPE: negro profundo, rojo tigre, blanco; Poppins negrita + Playfair itálica en palabras clave
+   LAYOUT: hero a dos columnas, clips verticales, franja de clientes rotando, cierre en banda roja */
+:root{color-scheme:dark;--bg:#0b0b0c;--bg2:#141416;--line:#26262a;--ink:#fff;--mute:#a6a6ad;--red:#e10600;--red2:#ff2a1f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.k{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:700;color:var(--red2)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--red);background:var(--red);color:#fff;transition:transform .2s,background .2s;cursor:pointer;font-family:inherit;font-size:15px}
+.btn:hover{transform:translateY(-2px);background:var(--red2)}
+.btn.ghost{background:transparent;border-color:#3a3a40}.btn.ghost:hover{border-color:var(--red);background:transparent}
+:focus-visible{outline:3px solid var(--red2);outline-offset:3px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
+h2{font-size:clamp(32px,4.4vw,52px);line-height:1.05;margin:0 0 14px;text-wrap:balance;font-weight:800;letter-spacing:-.02em}
+.lead{color:var(--mute);max-width:60ch;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.ph{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:rgba(255,255,255,.06)}
+.ph i{display:block;height:100%;width:0;background:var(--red);box-shadow:0 0 12px var(--red)}
+nav{position:sticky;top:0;z-index:50;background:rgba(11,11,12,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:18px}
+.brand img{width:38px;height:38px;border-radius:10px;object-fit:cover}
+nav ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0}
+nav ul a{text-decoration:none;color:var(--mute);font-weight:500;font-size:15px}nav ul a:hover{color:#fff}
+.tc{font:600 13px/1 ui-monospace,Menlo,monospace;color:var(--red2);background:#1b0b0b;border:1px solid #4a1210;padding:7px 10px;border-radius:8px}
+nav .btn{min-height:42px;padding:0 18px}
+@media(max-width:820px){nav ul,.tc{display:none}nav .btn{margin-left:auto}}
+</style>
+<div class="ph" aria-hidden="true"><i id="ph"></i></div>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img src="assets/img/logo-tigre.jpg" alt="">JoeEditor</a>
+    <ul>
+      <li><a href="#trabajos">Trabajos</a></li>
+      <li><a href="#proceso">Proceso</a></li>
+      <li><a href="#clientes">Clientes</a></li>
+      <li><a href="#contacto">Correo</a></li>
+    </ul>
+    <span class="tc" id="tc" aria-hidden="true">00:00:00:00</span>
+    <a class="btn" href="#contacto">Escríbeme</a>
+  </div>
+</nav>
+
+<style>
+.hero{position:relative;padding:clamp(40px,7vw,96px) 0 40px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);border:1px solid var(--line);padding:6px 14px;border-radius:999px;margin-bottom:22px}
+.tag b{width:8px;height:8px;border-radius:50%;background:var(--red);animation:rec 1.2s infinite}
+@keyframes rec{50%{opacity:.25}}
+h1{font-size:clamp(40px,6.4vw,84px);line-height:1.02;margin:0 0 22px;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
+.rot{display:inline-block;min-width:4ch;transition:opacity .35s,transform .35s}.rot.out{opacity:0;transform:translateY(-14px)}
+.hero p.lead{font-size:18px;margin-bottom:30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.stage{position:relative;aspect-ratio:1/1.08;border-radius:28px;overflow:hidden;background:var(--red)}
+.stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92}
+.phone{position:absolute;right:7%;bottom:6%;width:44%;aspect-ratio:9/16;border-radius:26px;border:7px solid #0b0b0c;background:#000;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.55);animation:float 6s ease-in-out infinite}
+.phone video{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes float{50%{transform:translateY(-12px) rotate(-1.5deg)}}
+.chip{position:absolute;left:6%;top:8%;background:#0b0b0c;border-radius:14px;padding:10px 14px;font-size:13px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.chip i{font-style:normal;color:var(--red2)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.stage{max-width:520px;width:100%;margin:0 auto}}
+</style>
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <span class="tag"><b></b>Editor de videos cortos · CapCut</span>
+      <h1>Edito videos que <span class="k rot" id="rot">atrapan</span> desde el primer segundo.</h1>
+      <p class="lead">Reels, TikToks y Shorts para creadores y marcas personales. Cortes con ritmo, subtítulos que se leen y ganchos que hacen que la gente se quede hasta el final.</p>
+      <div class="cta">
+        <a class="btn" href="#trabajos">Ver mis trabajos ▸</a>
+        <a class="btn ghost" href="#contacto">Mi correo</a>
+      </div>
+    </div>
+    <div class="stage rv">
+      <img src="assets/img/logo-tigre.jpg" alt="Tigre rojo, logo de JoeEditor">
+      <div class="chip">▶ Editado en <i>CapCut</i></div>
+      <div class="phone"><video src="assets/videos/video-2.mp4" poster="assets/img/poster-2.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.tl{border-block:1px solid var(--line);background:var(--bg2);padding:16px 0;overflow:hidden;position:relative}
+.tracks{display:grid;gap:8px}
+.track{display:flex;gap:6px;animation:slide 26s linear infinite}
+.track:nth-child(2){animation-duration:34s;animation-direction:reverse}
+.track span{flex:none;height:22px;border-radius:6px;background:#2a2a30}
+.track span.r{background:var(--red)}.track span.w{background:#e8e8ea}
+.track:nth-child(2) span{height:14px}
+@keyframes slide{to{transform:translateX(-50%)}}
+.head{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;box-shadow:0 0 10px #fff}
+.head::before{content:"";position:absolute;top:0;left:-6px;border:7px solid transparent;border-top-color:#fff}
+</style>
+<div class="tl" aria-hidden="true"><div class="tracks" id="tracks"></div><div class="head"></div></div>
+
+<style>
+.sec{padding:clamp(56px,8vw,110px) 0}
+.sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:38px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.clip{position:relative;border-radius:22px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);aspect-ratio:9/16;cursor:pointer;transition:transform .35s,border-color .35s}
+.clip:hover{transform:translateY(-6px);border-color:var(--red)}
+.clip video,.clip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.clip .info{position:absolute;left:0;right:0;bottom:0;padding:60px 16px 16px;background:linear-gradient(transparent,rgba(0,0,0,.92))}
+.clip h3{margin:0 0 4px;font-size:17px;line-height:1.25}
+.clip small{color:#cfcfd4;font-size:13px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pills span{font-size:12px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.12)}
+.play{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-size:15px}
+.dur{position:absolute;top:16px;left:14px;font:600 12px ui-monospace,monospace;background:rgba(0,0,0,.6);padding:4px 8px;border-radius:6px}
+.empty{text-decoration:none;display:grid;place-items:center;text-align:center;padding:24px;border:2px dashed #3a3a40;background:repeating-linear-gradient(135deg,#121214 0 14px,#16161a 14px 28px)}
+.empty:hover{border-color:var(--red)}
+.empty .plus{width:64px;height:64px;border-radius:50%;border:2px solid var(--red);display:grid;place-items:center;font-size:30px;color:var(--red2);margin:0 auto 14px}
+.empty p{color:var(--mute);font-size:14px;margin:6px 0 0}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:8px}.clip{flex:0 0 78%;scroll-snap-align:center}}
+</style>
+<section class="sec" id="trabajos">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <div><h2>Trabajos <span class="k">recientes</span></h2>
+      <p class="lead">Pasa el cursor para ver la vista previa. Toca para verlo con sonido.</p></div>
+      <a class="btn ghost" href="#contacto">Quiero uno así</a>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s}
+.step{position:relative;padding:26px 22px;border-radius:20px;background:var(--bg2);border:1px solid var(--line)}
+.step .tcs{font:600 12px ui-monospace,monospace;color:var(--red2)}
+.step h3{margin:10px 0 8px;font-size:19px;line-height:1.25}
+.step p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="proceso" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h rv"><div><h2>Tú grabas, <span class="k">yo edito</span></h2>
+    <p class="lead">Así trabajamos para que solo te preocupes por darle a grabar.</p></div></div>
+    <div class="steps">
+      <div class="step rv"><span class="tcs">00:00</span><h3>Me envías tu grabación</h3><p>El video en bruto, tal como salió del celular o la cámara, y la idea que quieres transmitir.</p></div>
+      <div class="step rv"><span class="tcs">00:03</span><h3>Gancho y ritmo</h3><p>Corto los silencios, ordeno la historia y armo un inicio que detenga el scroll.</p></div>
+      <div class="step rv"><span class="tcs">00:15</span><h3>Subtítulos y efectos</h3><p>Subtítulos que se leen rápido, zooms, B-roll, sonido y gráficos donde suman.</p></div>
+      <div class="step rv"><span class="tcs">00:30</span><h3>Listo para publicar</h3><p>Te entrego el video en formato vertical, listo para Reels, TikTok y Shorts.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cl{padding:clamp(48px,7vw,90px) 0;background:var(--bg2);border-block:1px solid var(--line);overflow:hidden}
+.cl h2{text-align:center}.cl .lead{text-align:center;margin:0 auto 36px}
+.mq{display:flex;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.row{display:flex;gap:18px;padding-right:18px;flex:none;animation:mq 28s linear infinite}
+.mq:hover .row{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-100%)}}
+.cli{display:flex;align-items:center;gap:14px;flex:none;padding:12px 26px 12px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);text-decoration:none;transition:border-color .25s}
+.cli:hover{border-color:var(--red)}
+.cli img{width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid var(--red)}
+.cli b{display:block;font-size:17px;line-height:1.2}
+.cli span{font-size:14px;color:var(--mute)}.cli span em{font-style:normal;color:var(--red2);font-weight:700}
+</style>
+<section class="cl" id="clientes">
+  <div class="wrap rv">
+    <h2>Clientes <span class="k">destacados</span></h2>
+    <p class="lead">Creadores y marcas personales que confían su contenido a mi edición.</p>
+  </div>
+  <div class="mq" id="mq"></div>
+</section>
+
+<style>
+.end{background:var(--red);padding:clamp(56px,8vw,110px) 0;position:relative;overflow:hidden}
+.end .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:40px;align-items:center}
+.end h2{font-size:clamp(36px,5.4vw,68px);color:#fff}
+.end h2 .k{color:#0b0b0c}
+.end p{color:#ffe1df;max-width:52ch;font-size:18px;margin:0 0 28px}
+.end .btn{background:#0b0b0c;border-color:#0b0b0c}.end .btn:hover{background:#000}
+.mail{display:block;font-size:clamp(22px,3.4vw,40px);font-weight:800;color:#fff;text-decoration:none;margin:0 0 24px;overflow-wrap:anywhere}.mail:hover{text-decoration:underline}
+.end img{width:100%;max-width:340px;justify-self:end;border-radius:24px;transform:rotate(3deg);box-shadow:0 30px 60px rgba(0,0,0,.35)}
+@media(max-width:760px){.end .wrap{grid-template-columns:1fr}.end img{justify-self:start;max-width:220px}}
+footer{padding:28px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer strong{color:#fff}
+</style>
+<section class="end" id="contacto">
+  <div class="wrap">
+    <div class="rv">
+      <h2>¿Listo para tu <span class="k">próximo video?</span></h2>
+      <p>Escríbeme a mi correo y seguimos.</p>
+      <a class="mail" id="mail" href="mailto:joseocmp08@gmail.com">joseocmp08@gmail.com</a>
+      <div class="cta"><button class="btn" id="copy" type="button">Copiar correo</button></div>
+    </div>
+    <img class="rv" src="assets/img/logo-tigre.jpg" alt="">
+  </div>
+</section>
+<footer><div class="wrap"><span>© <span id="yr"></span> JoeEditor · Vive de la edición</span><strong>Sígueme, o sigue editando aburrido.</strong></div></footer>
+
+<style>
+.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.88);display:none;place-items:center;padding:20px}
+.modal.on{display:grid}
+.modal video{max-height:86vh;max-width:100%;aspect-ratio:9/16;border-radius:20px;background:#000}
+.x{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:22px;cursor:pointer}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Reproductor de video">
+  <button class="x" id="x" aria-label="Cerrar">✕</button>
+  <video id="mv" controls playsinline></video>
+</div>
+
+<script>
+{
+/* ====== EDITA AQUÍ TUS DATOS ====== */
+const EMAIL = 'joseocmp08@gmail.com';
+// Para agregar el video que falta: súbelo a assets/videos/video-4.mp4 y llena "src" y "poster".
+const VIDEOS = [
+  { src:'assets/videos/video-1.mp4', poster:'assets/img/poster-1.jpg', title:'Top 5 para emprendedores', client:'@checoperezcuadra', dur:'1:10', tags:['Talking head','Gráficos animados','Subtítulos'] },
+  { src:'assets/videos/video-2.mp4', poster:'assets/img/poster-2.jpg', title:'La mejor manera de hacer dinero', client:'@checoperezcuadra', dur:'1:03', tags:['Storytelling','B-roll','Subtítulos'] },
+  { src:'assets/videos/video-3.mp4', poster:'assets/img/poster-3.jpg', title:'Reel cinemático con B-roll', client:'Proyecto de portafolio', dur:'1:00', tags:['B-roll','Texto animado','Ritmo'] },
+  { src:'', poster:'', title:'', client:'', dur:'', tags:[] }
+];
+const CLIENTS = [
+  { name:'Checoperezcuadra',     followers:'43K', img:'assets/img/cliente-checo.jpg' },
+  { name:'Disfrutando con Natalia', followers:'2K', img:'assets/img/cliente-natalia.jpg' },
+  { name:'IsmaelSalasRealtor',   followers:'4K',  img:'assets/img/cliente-ismael.jpg' },
+  { name:'JoeEditor',            followers:'87K', img:'assets/img/logo-tigre.jpg' }
+];
+/* ================================== */
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Trabajos
+const grid = document.getElementById('grid');
+grid.innerHTML = VIDEOS.map((v,i) => v.src ? `
+  <article class="clip rv" data-i="${i}" tabindex="0" aria-label="Ver ${esc(v.title)}">
+    <video src="${esc(v.src)}" poster="${esc(v.poster)}" muted loop playsinline preload="none"></video>
+    <span class="dur">${esc(v.dur)}</span><span class="play" aria-hidden="true">▶</span>
+    <div class="info"><h3>${esc(v.title)}</h3><small>${esc(v.client)}</small>
+      <div class="pills">${v.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>
+  </article>` : `
+  <a class="clip empty rv" href="#contacto">
+    <div><div class="plus">+</div><h3>Tu video podría ir aquí</h3><p>Escríbeme y editamos el próximo.</p></div>
+  </a>`).join('');
+
+grid.querySelectorAll('.clip[data-i]').forEach(c => {
+  const v = c.querySelector('video');
+  c.addEventListener('mouseenter', () => { v.preload='auto'; v.play().catch(()=>{}); });
+  c.addEventListener('mouseleave', () => { v.pause(); });
+  const open = () => openModal(VIDEOS[+c.dataset.i]);
+  c.addEventListener('click', open);
+  c.addEventListener('keydown', e => { if (e.key==='Enter' || e.key===' ') { e.preventDefault(); open(); } });
+});
+
+// Modal
+const modal = document.getElementById('modal'), mv = document.getElementById('mv');
+function openModal(v){ mv.src = v.src; mv.poster = v.poster; modal.classList.add('on'); mv.play().catch(()=>{}); document.getElementById('x').focus(); }
+function closeModal(){ mv.pause(); mv.removeAttribute('src'); mv.load(); modal.classList.remove('on'); }
+document.getElementById('x').addEventListener('click', closeModal);
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('on')) closeModal(); });
+
+// Clientes (franja rotando)
+const card = c => `<div class="cli"><img src="${esc(c.img)}" alt="" loading="lazy"><div><b>${esc(c.name)}</b><span><em>${esc(c.followers)}</em> seguidores</span></div></div>`;
+const rowHTML = `<div class="row">${CLIENTS.concat(CLIENTS).map(card).join('')}</div>`;
+document.getElementById('mq').innerHTML = rowHTML + rowHTML.replace('class="row"','class="row" aria-hidden="true"');
+
+// Correo
+const mail = document.getElementById('mail'), copyBtn = document.getElementById('copy');
+mail.href = 'mailto:' + EMAIL; mail.textContent = EMAIL;
+copyBtn.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(EMAIL); copyBtn.textContent = '¡Copiado!'; }
+  catch { copyBtn.textContent = EMAIL; }
+  setTimeout(() => copyBtn.textContent = 'Copiar correo', 2000);
+});
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// Pistas de la línea de tiempo
+const pick = n => Array.from({length:n}, (_,i) => `<span class="${i%5===0?'r':i%7===0?'w':''}" style="width:${40+((i*37)%120)}px"></span>`).join('');
+document.getElementById('tracks').innerHTML = [28,34].map(n => { const s = pick(n); return `<div class="track">${s}${s}</div>`; }).join('');
+
+// Palabra rotando
+const words = ['atrapan','retienen','venden','se comparten'], rot = document.getElementById('rot');
+let wi = 0;
+if (!reduce) setInterval(() => { rot.classList.add('out'); setTimeout(() => { wi = (wi+1)%words.length; rot.textContent = words[wi]; rot.classList.remove('out'); }, 350); }, 2400);
+
+// Playhead + timecode según scroll
+const ph = document.getElementById('ph'), tc = document.getElementById('tc');
+const pad = n => String(n).padStart(2,'0');
+function onScroll(){
+  const max = document.documentElement.scrollHeight - innerHeight, p = max > 0 ? scrollY / max : 0;
+  ph.style.width = (p*100) + '%';
+  const f = Math.round(p * 60 * 30); // la página "dura" 60 s a 30 fps
+  tc.textContent = `00:00:${pad(Math.floor(f/30))}:${pad(f%30)}`;
+}
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+// Aparición al hacer scroll + contadores
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+}
+</script>
+</body>
+</html>
