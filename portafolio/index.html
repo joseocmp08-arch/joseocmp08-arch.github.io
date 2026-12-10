@@ -55,6 +55,7 @@ nav .btn{min-height:42px;padding:0 18px}
     <a class="brand" href="#inicio"><img src="assets/img/logo-tigre.jpg" alt="">JoeEditor</a>
     <ul>
       <li><a href="#trabajos">Trabajos</a></li>
+      <li><a href="#horizontales">Horizontales</a></li>
       <li><a href="#proceso">Proceso</a></li>
       <li><a href="#clientes">Clientes</a></li>
       <li><a href="#contacto">Correo</a></li>
@@ -149,6 +150,22 @@ h1{font-size:clamp(40px,6.4vw,84px);line-height:1.02;margin:0 0 22px;font-weight
 </section>
 
 <style>
+.hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.hgrid .clip{aspect-ratio:16/9}
+.hgrid .clip .info{padding-top:40px}
+.hgrid .empty .plus{width:54px;height:54px;font-size:26px}
+@media(max-width:760px){.hgrid{grid-template-columns:1fr}}
+@media(max-width:520px){.hgrid{display:grid}.hgrid .clip{flex:none}}
+</style>
+<section class="sec" id="horizontales" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h rv"><div><h2>Videos <span class="k">horizontales</span></h2>
+    <p class="lead">Formato 16:9 para YouTube, presentaciones y anuncios.</p></div></div>
+    <div class="hgrid" id="hgrid"></div>
+  </div>
+</section>
+
+<style>
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s}
 .step{position:relative;padding:26px 22px;border-radius:20px;background:var(--bg2);border:1px solid var(--line)}
 .step .tcs{font:600 12px ui-monospace,monospace;color:var(--red2)}
@@ -222,6 +239,7 @@ footer strong{color:#fff}
 .modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.88);display:none;place-items:center;padding:20px}
 .modal.on{display:grid}
 .modal video{max-height:86vh;max-width:100%;aspect-ratio:9/16;border-radius:20px;background:#000}
+.modal.h video{aspect-ratio:16/9;width:min(1100px,100%);max-height:80vh}
 .x{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:22px;cursor:pointer}
 </style>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Reproductor de video">
@@ -240,6 +258,13 @@ const VIDEOS = [
   { src:'assets/videos/video-3.mp4', poster:'assets/img/poster-3.jpg', title:'Reel cinemático con B-roll', client:'Proyecto de portafolio', dur:'1:00', tags:['B-roll','Texto animado','Ritmo'] },
   { src:'assets/videos/video-4.mp4', poster:'assets/img/poster-4.jpg', title:'Tu primera propiedad', client:'Marca personal · bienes raíces', dur:'0:57', tags:['Títulos premium','Íconos animados','B-roll'] }
 ];
+// Videos horizontales (16:9). Para agregar uno: súbelo a assets/videos/horizontal-N.mp4 y llena su línea.
+const HVIDEOS = [
+  { src:'assets/videos/horizontal-1.mp4', poster:'assets/img/poster-h1.jpg', title:'Pequeñas decisiones', client:'Motion graphics', dur:'0:18', tags:['Estilo papel','Texto animado','Recortes'] },
+  { src:'', poster:'', title:'', client:'', dur:'', tags:[] },
+  { src:'', poster:'', title:'', client:'', dur:'', tags:[] },
+  { src:'', poster:'', title:'', client:'', dur:'', tags:[] }
+];
 const CLIENTS = [
   { name:'Checoperezcuadra',     followers:'43K', img:'assets/img/cliente-checo.jpg' },
   { name:'Disfrutando con Natalia', followers:'2K', img:'assets/img/cliente-natalia.jpg' },
@@ -252,8 +277,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Trabajos
-const grid = document.getElementById('grid');
-grid.innerHTML = VIDEOS.map((v,i) => v.src ? `
+function renderClips(box, list, horiz){
+box.innerHTML = list.map((v,i) => v.src ? `
   <article class="clip rv" data-i="${i}" tabindex="0" aria-label="Ver ${esc(v.title)}">
     <video src="${esc(v.src)}" poster="${esc(v.poster)}" muted loop playsinline preload="none"></video>
     <span class="dur">${esc(v.dur)}</span><span class="play" aria-hidden="true">▶</span>
@@ -264,18 +289,21 @@ grid.innerHTML = VIDEOS.map((v,i) => v.src ? `
     <div><div class="plus">+</div><h3>Tu video podría ir aquí</h3><p>Escríbeme y editamos el próximo.</p></div>
   </a>`).join('');
 
-grid.querySelectorAll('.clip[data-i]').forEach(c => {
+box.querySelectorAll('.clip[data-i]').forEach(c => {
   const v = c.querySelector('video');
   c.addEventListener('mouseenter', () => { v.preload='auto'; v.play().catch(()=>{}); });
   c.addEventListener('mouseleave', () => { v.pause(); });
-  const open = () => openModal(VIDEOS[+c.dataset.i]);
+  const open = () => openModal(list[+c.dataset.i], horiz);
   c.addEventListener('click', open);
   c.addEventListener('keydown', e => { if (e.key==='Enter' || e.key===' ') { e.preventDefault(); open(); } });
 });
+}
+renderClips(document.getElementById('grid'), VIDEOS, false);
+renderClips(document.getElementById('hgrid'), HVIDEOS, true);
 
 // Modal
 const modal = document.getElementById('modal'), mv = document.getElementById('mv');
-function openModal(v){ mv.src = v.src; mv.poster = v.poster; modal.classList.add('on'); mv.play().catch(()=>{}); document.getElementById('x').focus(); }
+function openModal(v, horiz){ modal.classList.toggle('h', !!horiz); mv.src = v.src; mv.poster = v.poster; modal.classList.add('on'); mv.play().catch(()=>{}); document.getElementById('x').focus(); }
 function closeModal(){ mv.pause(); mv.removeAttribute('src'); mv.load(); modal.classList.remove('on'); }
 document.getElementById('x').addEventListener('click', closeModal);
 modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
