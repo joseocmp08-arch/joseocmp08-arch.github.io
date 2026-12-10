@@ -215,6 +215,7 @@ h1{font-size:clamp(40px,6.4vw,84px);line-height:1.02;margin:0 0 22px;font-weight
 .end h2 .k{color:#0b0b0c}
 .end p{color:#ffe1df;max-width:52ch;font-size:18px;margin:0 0 28px}
 .end .btn{background:#0b0b0c;border-color:#0b0b0c}.end .btn:hover{background:#000}
+.social{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.social a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid rgba(255,255,255,.6);color:#fff;text-decoration:none;font-weight:600;font-size:15px}.social a:hover{background:#fff;color:var(--red)}.social b{font-weight:800}
 .mail{display:block;font-size:clamp(22px,3.4vw,40px);font-weight:800;color:#fff;text-decoration:none;margin:0 0 24px;overflow-wrap:anywhere}.mail:hover{text-decoration:underline}
 .end img{width:100%;max-width:340px;justify-self:end;border-radius:24px;transform:rotate(3deg);box-shadow:0 30px 60px rgba(0,0,0,.35)}
 @media(max-width:760px){.end .wrap{grid-template-columns:1fr}.end img{justify-self:start;max-width:220px}}
@@ -226,9 +227,10 @@ footer strong{color:#fff}
   <div class="wrap">
     <div class="rv">
       <h2>¿Listo para tu <span class="k">próximo video?</span></h2>
-      <p>Escríbeme a mi correo y seguimos.</p>
+      <p>Escríbeme a mi correo o por mis redes y seguimos.</p>
       <a class="mail" id="mail" href="mailto:joseocmp08@gmail.com">joseocmp08@gmail.com</a>
       <div class="cta"><button class="btn" id="copy" type="button">Copiar correo</button></div>
+      <div class="social" id="social"></div>
     </div>
     <img class="rv" src="assets/img/logo-tigre.jpg" alt="">
   </div>
@@ -251,12 +253,16 @@ footer strong{color:#fff}
 {
 /* ====== EDITA AQUÍ TUS DATOS ====== */
 const EMAIL = 'joseocmp08@gmail.com';
+const SOCIAL = [
+  { label:'X',         user:'@joeeditor_',       url:'https://x.com/joeeditor_' },
+  { label:'Instagram', user:'@joeedito.oficial', url:'https://www.instagram.com/joeedito.oficial/' }
+];
 // Para agregar el video que falta: súbelo a assets/videos/video-4.mp4 y llena "src" y "poster".
 const VIDEOS = [
-  { src:'assets/videos/video-1.mp4', poster:'assets/img/poster-1.jpg', title:'Top 5 para emprendedores', client:'@checoperezcuadra', dur:'1:10', tags:['Talking head','Gráficos animados','Subtítulos'] },
   { src:'assets/videos/video-2.mp4', poster:'assets/img/poster-2.jpg', title:'La mejor manera de hacer dinero', client:'@checoperezcuadra', dur:'1:03', tags:['Storytelling','B-roll','Subtítulos'] },
   { src:'assets/videos/video-3.mp4', poster:'assets/img/poster-3.jpg', title:'Reel cinemático con B-roll', client:'Proyecto de portafolio', dur:'1:00', tags:['B-roll','Texto animado','Ritmo'] },
-  { src:'assets/videos/video-4.mp4', poster:'assets/img/poster-4.jpg', title:'Tu primera propiedad', client:'Marca personal · bienes raíces', dur:'0:57', tags:['Títulos premium','Íconos animados','B-roll'] }
+  { src:'assets/videos/video-4.mp4', poster:'assets/img/poster-4.jpg', title:'Tu primera propiedad', client:'Marca personal · bienes raíces', dur:'0:57', tags:['Títulos premium','Íconos animados','B-roll'] },
+  { src:'', poster:'', title:'', client:'', dur:'', tags:[] }
 ];
 // Videos horizontales (16:9). Para agregar uno: súbelo a assets/videos/horizontal-N.mp4 y llena su línea.
 const HVIDEOS = [
@@ -317,6 +323,8 @@ document.getElementById('mq').innerHTML = rowHTML + rowHTML.replace('class="row"
 // Correo
 const mail = document.getElementById('mail'), copyBtn = document.getElementById('copy');
 mail.href = 'mailto:' + EMAIL; mail.textContent = EMAIL;
+document.getElementById('social').innerHTML = SOCIAL.map(l =>
+  `<a href="${esc(l.url)}" target="_blank" rel="noopener"><b>${esc(l.label)}</b> ${esc(l.user)}</a>`).join('');
 copyBtn.addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(EMAIL); copyBtn.textContent = '¡Copiado!'; }
   catch { copyBtn.textContent = EMAIL; }
