@@ -241,12 +241,14 @@ footer strong{color:#fff}
 .modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.88);display:none;place-items:center;padding:20px}
 .modal.on{display:grid}
 .modal video{max-height:86vh;max-width:100%;aspect-ratio:9/16;border-radius:20px;background:#000}
+.modal iframe{aspect-ratio:16/9;width:min(1100px,100%);border:0;border-radius:20px;background:#000}
 .modal.h video{aspect-ratio:16/9;width:min(1100px,100%);max-height:80vh}
 .x{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:22px;cursor:pointer}
 </style>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Reproductor de video">
   <button class="x" id="x" aria-label="Cerrar">✕</button>
   <video id="mv" controls playsinline></video>
+  <iframe id="yt" title="Video de YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen hidden></iframe>
 </div>
 
 <script>
@@ -266,10 +268,11 @@ const VIDEOS = [
 ];
 // Videos horizontales (16:9). Para agregar uno: súbelo a assets/videos/horizontal-N.mp4 y llena su línea.
 const HVIDEOS = [
+  // Video de YouTube: solo pon el id del link (lo que va después de youtu.be/)
+  { yt:'2W4eXxt0oE0', title:'Si crees que editar bien en 2027 es suficiente, por favor escucha esto', client:'Mi canal de YouTube', dur:'', tags:['YouTube','Video largo'] },
   { src:'assets/videos/horizontal-2.mp4', poster:'assets/img/poster-h2.jpg', title:'No siempre es cuánto ganas', client:'Motion graphics', dur:'0:17', tags:['Estilo Apple','Fondo negro','Tarjetas animadas'] },
   { src:'assets/videos/horizontal-3.mp4', poster:'assets/img/poster-h3.jpg', title:'Lo peor para un joven ambicioso', client:'@checoperezcuadra', dur:'0:35', tags:['Estilo Apple','Fondo blanco','Cámara + gráficos'] },
   { src:'assets/videos/horizontal-4.mp4', poster:'assets/img/poster-h4.jpg', title:'Editing is like storytelling', client:'Motion graphics', dur:'0:11', tags:['Collage','Texto cinético','Estilo editorial'] },
-  { src:'', poster:'', title:'', client:'', dur:'', tags:[] }
 ];
 const CLIENTS = [
   { name:'Checoperezcuadra',     followers:'43K', img:'assets/img/cliente-checo.jpg' },
@@ -284,7 +287,13 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Trabajos
 function renderClips(box, list, horiz){
-box.innerHTML = list.map((v,i) => v.src ? `
+box.innerHTML = list.map((v,i) => v.yt ? `
+  <article class="clip rv" data-i="${i}" tabindex="0" aria-label="Ver ${esc(v.title)}">
+    <img src="https://i.ytimg.com/vi/${esc(v.yt)}/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${esc(v.yt)}/hqdefault.jpg'">
+    <span class="dur">YouTube</span><span class="play" aria-hidden="true">▶</span>
+    <div class="info"><h3>${esc(v.title)}</h3><small>${esc(v.client)}</small>
+      <div class="pills">${v.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>
+  </article>` : v.src ? `
   <article class="clip rv" data-i="${i}" tabindex="0" aria-label="Ver ${esc(v.title)}">
     <video src="${esc(v.src)}" poster="${esc(v.poster)}" muted loop playsinline preload="none"></video>
     <span class="dur">${esc(v.dur)}</span><span class="play" aria-hidden="true">▶</span>
@@ -297,8 +306,10 @@ box.innerHTML = list.map((v,i) => v.src ? `
 
 box.querySelectorAll('.clip[data-i]').forEach(c => {
   const v = c.querySelector('video');
-  c.addEventListener('mouseenter', () => { v.preload='auto'; v.play().catch(()=>{}); });
-  c.addEventListener('mouseleave', () => { v.pause(); });
+  if (v) {
+    c.addEventListener('mouseenter', () => { v.preload='auto'; v.play().catch(()=>{}); });
+    c.addEventListener('mouseleave', () => { v.pause(); });
+  }
   const open = () => openModal(list[+c.dataset.i], horiz);
   c.addEventListener('click', open);
   c.addEventListener('keydown', e => { if (e.key==='Enter' || e.key===' ') { e.preventDefault(); open(); } });
@@ -309,8 +320,12 @@ renderClips(document.getElementById('hgrid'), HVIDEOS, true);
 
 // Modal
 const modal = document.getElementById('modal'), mv = document.getElementById('mv');
-function openModal(v, horiz){ modal.classList.toggle('h', !!horiz); mv.src = v.src; mv.poster = v.poster; modal.classList.add('on'); mv.play().catch(()=>{}); document.getElementById('x').focus(); }
-function closeModal(){ mv.pause(); mv.removeAttribute('src'); mv.load(); modal.classList.remove('on'); }
+const yt = document.getElementById('yt');
+function openModal(v, horiz){
+  modal.classList.toggle('h', !!horiz);
+  if (v.yt) { mv.hidden = true; yt.hidden = false; yt.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.yt) + '?autoplay=1&rel=0'; modal.classList.add('on'); document.getElementById('x').focus(); return; }
+  yt.hidden = true; mv.hidden = false; mv.src = v.src; mv.poster = v.poster; modal.classList.add('on'); mv.play().catch(()=>{}); document.getElementById('x').focus(); }
+function closeModal(){ yt.src = 'about:blank'; mv.pause(); mv.removeAttribute('src'); mv.load(); modal.classList.remove('on'); }
 document.getElementById('x').addEventListener('click', closeModal);
 modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('on')) closeModal(); });
