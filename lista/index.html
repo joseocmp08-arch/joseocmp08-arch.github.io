@@ -48,7 +48,7 @@ main{max-width:620px;margin:0 auto;padding:0 20px calc(env(safe-area-inset-botto
 .mono{width:76px;height:76px;border-radius:50%;object-fit:cover;background:var(--red);box-shadow:0 0 0 2px var(--red-soft),0 12px 36px -10px rgba(209,31,47,.8)}
 .badge{display:inline-flex;align-items:center;gap:8px;margin:0;padding:7px 14px;border:1px solid var(--line);border-radius:99px;font:600 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--dim);background:rgba(0,0,0,.45);backdrop-filter:blur(6px)}
 .badge i{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);animation:blink 1.4s infinite}
-h1{margin:0;font-weight:900;text-transform:uppercase;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+h1{margin:0;font-weight:900;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
 h1 .a{display:block;font-size:clamp(30px,9.4vw,54px)}
 h1 .a u{text-decoration:none;display:inline-block;background:var(--red);padding:0 10px;transform:skewX(-8deg);margin:0 -2px}
 h1 .a u span{display:inline-block;transform:skewX(8deg)}
@@ -76,7 +76,7 @@ h1 .b{display:block;margin-top:10px;font-size:clamp(17px,5.1vw,28px);font-weight
 
 /* marquee */
 .marq{margin:0 -20px;overflow:hidden;border-block:1px solid var(--line);background:rgba(209,31,47,.08);padding:12px 0}
-.marq div{display:flex;gap:34px;width:max-content;animation:mq 26s linear infinite;font:800 15px var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
+.marq div{display:flex;gap:34px;width:max-content;animation:mq 26s linear infinite;font:800 15px var(--body);letter-spacing:.06em;color:var(--dim)}
 .marq span::after{content:"✦";margin-left:34px;color:var(--red-soft)}
 
 /* stats */
@@ -87,7 +87,7 @@ h1 .b{display:block;margin-top:10px;font-size:clamp(17px,5.1vw,28px);font-weight
 
 /* secciones */
 .sec h3{margin:0 0 8px;font:600 11.5px var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--red-soft);text-align:center}
-.sec h2.t{margin:0 0 22px;font-size:clamp(22px,6.4vw,30px);line-height:1.2;font-weight:800;text-transform:uppercase;text-align:center;text-wrap:balance}
+.sec h2.t{margin:0 0 22px;font-size:clamp(22px,6.4vw,30px);line-height:1.2;font-weight:800;text-align:center;text-wrap:balance}
 .sec h2.t em{font-family:var(--display);font-style:italic;font-weight:600;text-transform:none;color:var(--red-soft)}
 .pain{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .pain li{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:14.5px;line-height:1.55;color:var(--ink)}
@@ -100,7 +100,7 @@ h1 .b{display:block;margin-top:10px;font-size:clamp(17px,5.1vw,28px);font-weight
 .ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
 .ph:hover img{transform:scale(1.06)}
 .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.82));pointer-events:none}
-.ph figcaption{position:absolute;left:14px;right:14px;bottom:12px;z-index:2;font-weight:800;font-size:15px;text-transform:uppercase;line-height:1.2;text-shadow:0 2px 12px #000}
+.ph figcaption{position:absolute;left:14px;right:14px;bottom:12px;z-index:2;font-weight:800;font-size:15px;line-height:1.2;text-shadow:0 2px 12px #000}
 .ph figcaption small{display:block;margin-bottom:3px;font:600 10px var(--mono);letter-spacing:.18em;color:var(--red-soft)}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
 .duo .ph{aspect-ratio:3/4}
@@ -127,11 +127,11 @@ h1 .b{display:block;margin-top:10px;font-size:clamp(17px,5.1vw,28px);font-weight
 .live{margin:14px 0 0;text-align:center;font-size:13.5px;color:var(--dim);line-height:1.6}
 .founder{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:26px 20px;border-radius:22px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
 .founder img{width:78px;height:78px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--red-soft)}
-.founder h4{margin:0;font-size:20px;font-weight:800;text-transform:uppercase}
+.founder h4{margin:0;font-size:20px;font-weight:800}
 .founder p{margin:0;font-size:14px;line-height:1.65;color:var(--dim);max-width:44ch}
 .fit{display:grid;gap:12px}
 .box{padding:18px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
-.box h4{margin:0 0 8px;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.box h4{margin:0 0 8px;font-size:14px;font-weight:800;letter-spacing:.04em}
 .box p{margin:0;font-size:14px;line-height:1.6;color:var(--dim)}
 .box.no{border-color:rgba(255,255,255,.12)}
 .foot{text-align:center;font-size:12px;color:rgba(227,180,184,.6);line-height:1.7}
@@ -139,7 +139,7 @@ h1 .b{display:block;margin-top:10px;font-size:clamp(17px,5.1vw,28px);font-weight
 
 /* botón fijo */
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:34px 16px calc(env(safe-area-inset-bottom) + 14px);background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.88) 38%,#000 100%);pointer-events:none}
-.dock a{pointer-events:auto;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;max-width:560px;margin:0 auto;min-height:60px;padding:0 24px;border-radius:16px;background:var(--red);color:#fff;font:800 17px var(--body);text-decoration:none;text-transform:uppercase;letter-spacing:.02em;box-shadow:0 0 0 1px rgba(255,255,255,.12) inset,0 16px 40px -10px rgba(209,31,47,.95);transition:transform .15s ease,background .2s ease}
+.dock a{pointer-events:auto;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;max-width:560px;margin:0 auto;min-height:60px;padding:0 24px;border-radius:16px;background:var(--red);color:#fff;font:800 17px var(--body);text-decoration:none;letter-spacing:.02em;box-shadow:0 0 0 1px rgba(255,255,255,.12) inset,0 16px 40px -10px rgba(209,31,47,.95);transition:transform .15s ease,background .2s ease}
 .dock a::after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:shine 3.4s ease-in-out infinite}
 .dock a:hover{background:var(--red-hi)}
 .dock a:active{transform:scale(.98)}
