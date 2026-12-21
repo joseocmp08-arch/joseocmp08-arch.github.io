@@ -54,8 +54,8 @@ nav .btn{min-height:42px;padding:0 18px}
   <div class="wrap">
     <a class="brand" href="#inicio"><img src="portafolio/assets/img/logo-tigre.jpg" alt="">JoeEditor</a>
     <ul>
-      <li><a href="#trabajos">Trabajos</a></li>
       <li><a href="#horizontales">Horizontales</a></li>
+      <li><a href="#trabajos">Trabajos</a></li>
       <li><a href="#proceso">Proceso</a></li>
       <li><a href="#clientes">Clientes</a></li>
       <li><a href="#contacto">Correo</a></li>
@@ -91,7 +91,7 @@ h1{font-size:clamp(40px,6.4vw,84px);line-height:1.02;margin:0 0 22px;font-weight
       <h1>Edito videos que <span class="k rot" id="rot">atrapan</span> desde el primer segundo.</h1>
       <p class="lead">Reels, TikToks y Shorts para creadores y marcas personales. Cortes con ritmo, subtítulos que se leen y ganchos que hacen que la gente se quede hasta el final.</p>
       <div class="cta">
-        <a class="btn" href="#trabajos">Ver mis trabajos ▸</a>
+        <a class="btn" href="#horizontales">Ver mis trabajos ▸</a>
         <a class="btn ghost" href="#contacto">Mi correo</a>
       </div>
     </div>
@@ -136,17 +136,6 @@ h1{font-size:clamp(40px,6.4vw,84px);line-height:1.02;margin:0 0 22px;font-weight
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:8px}.clip{flex:0 0 78%;scroll-snap-align:center}}
 </style>
-<section class="sec" id="trabajos">
-  <div class="wrap">
-    <div class="sec-h rv">
-      <div><h2>Trabajos <span class="k">recientes</span></h2>
-      <p class="lead">Pasa el cursor para ver la vista previa. Toca para verlo con sonido.</p></div>
-      <a class="btn ghost" href="#contacto">Quiero uno así</a>
-    </div>
-    <div class="grid" id="grid"></div>
-  </div>
-</section>
-
 <style>
 .hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .hgrid .clip{aspect-ratio:16/9}
@@ -155,11 +144,22 @@ h1{font-size:clamp(40px,6.4vw,84px);line-height:1.02;margin:0 0 22px;font-weight
 @media(max-width:760px){.hgrid{grid-template-columns:1fr}}
 @media(max-width:520px){.hgrid{display:grid}.hgrid .clip{flex:none}}
 </style>
-<section class="sec" id="horizontales" style="padding-top:0">
+<section class="sec" id="horizontales">
   <div class="wrap">
     <div class="sec-h rv"><div><h2>Videos <span class="k">horizontales</span></h2>
     <p class="lead">Formato 16:9 para YouTube, presentaciones y anuncios.</p></div></div>
     <div class="hgrid" id="hgrid"></div>
+  </div>
+</section>
+
+<section class="sec" id="trabajos" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <div><h2>Trabajos <span class="k">recientes</span></h2>
+      <p class="lead">Pasa el cursor para ver la vista previa. Toca para verlo con sonido.</p></div>
+      <a class="btn ghost" href="#contacto">Quiero uno así</a>
+    </div>
+    <div class="grid" id="grid"></div>
   </div>
 </section>
 
