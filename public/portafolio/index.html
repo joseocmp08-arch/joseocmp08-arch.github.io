@@ -6,8 +6,8 @@
 <title>JoeEditor | Portafolio</title>
 <meta name="description" content="Joe, editor de videos cortos para creadores y marcas personales. Reels, TikToks y Shorts con ritmo, subtítulos y ganchos que retienen.">
 <meta property="og:title" content="JoeEditor | Editor de videos">
-<meta property="og:image" content="portafolio/assets/img/logo-tigre.jpg">
-<link rel="icon" href="portafolio/assets/img/logo-tigre.jpg">
+<meta property="og:image" content="/portafolio/assets/img/logo-tigre.jpg">
+<link rel="icon" href="/portafolio/assets/img/logo-tigre.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
@@ -52,7 +52,7 @@ nav .btn{min-height:42px;padding:0 18px}
 <div class="ph" aria-hidden="true"><i id="ph"></i></div>
 <nav>
   <div class="wrap">
-    <a class="brand" href="#inicio"><img src="portafolio/assets/img/logo-tigre.jpg" alt="">JoeEditor</a>
+    <a class="brand" href="#inicio"><img src="/portafolio/assets/img/logo-tigre.jpg" alt="">JoeEditor</a>
     <ul>
       <li><a href="#horizontales">Horizontales</a></li>
       <li><a href="#trabajos">Trabajos</a></li>
@@ -96,7 +96,7 @@ h1{font-size:clamp(40px,6.4vw,84px);line-height:1.02;margin:0 0 22px;font-weight
       </div>
     </div>
     <div class="stage rv">
-      <img src="portafolio/assets/img/logo-tigre.jpg" alt="Tigre rojo, logo de JoeEditor">
+      <img src="/portafolio/assets/img/logo-tigre.jpg" alt="Tigre rojo, logo de JoeEditor">
     </div>
   </div>
 </header>
@@ -230,7 +230,7 @@ footer strong{color:#fff}
       <div class="cta"><button class="btn" id="copy" type="button">Copiar correo</button></div>
       <div class="social" id="social"></div>
     </div>
-    <img class="rv" src="portafolio/assets/img/logo-tigre.jpg" alt="">
+    <img class="rv" src="/portafolio/assets/img/logo-tigre.jpg" alt="">
   </div>
 </section>
 <footer><div class="wrap"><span>© <span id="yr"></span> JoeEditor · Vive de la edición</span><strong>Sígueme, o sigue editando aburrido.</strong></div></footer>
@@ -259,24 +259,24 @@ const SOCIAL = [
 ];
 // Para agregar un video vertical: súbelo a portafolio/assets/videos/ y llena "src" y "poster" en un espacio vacío.
 const VIDEOS = [
-  { src:'portafolio/assets/videos/video-9.mp4', poster:'portafolio/assets/img/poster-9.jpg', title:'Agente de IA para tu negocio', client:'Motion graphics', dur:'1:08', tags:['Estilo tecno','Mockups','Texto animado'] },
-  { src:'portafolio/assets/videos/video-7.mp4', poster:'portafolio/assets/img/poster-7.jpg', title:'Lo peor para un joven ambicioso', client:'@checoperezcuadra', dur:'0:32', tags:['Estilo Apple','Fondo blanco','Emojis animados'] },
-  { src:'portafolio/assets/videos/video-6.mp4', poster:'portafolio/assets/img/poster-6.jpg', title:'Nadie compra la casa', client:'Marca personal · bienes raíces', dur:'0:57', tags:['Estilo clean','Negro y rojo','Gráficos animados'] },
-  { src:'portafolio/assets/videos/video-8.mp4', poster:'portafolio/assets/img/poster-8.jpg', title:'The man who never fell', client:'Motion graphics', dur:'0:21', tags:['Match cut','Fotos de archivo','Texto animado'] }
+  { src:'/portafolio/assets/videos/video-9.mp4', poster:'/portafolio/assets/img/poster-9.jpg', title:'Agente de IA para tu negocio', client:'Motion graphics', dur:'1:08', tags:['Estilo tecno','Mockups','Texto animado'] },
+  { src:'/portafolio/assets/videos/video-7.mp4', poster:'/portafolio/assets/img/poster-7.jpg', title:'Lo peor para un joven ambicioso', client:'@checoperezcuadra', dur:'0:32', tags:['Estilo Apple','Fondo blanco','Emojis animados'] },
+  { src:'/portafolio/assets/videos/video-6.mp4', poster:'/portafolio/assets/img/poster-6.jpg', title:'Nadie compra la casa', client:'Marca personal · bienes raíces', dur:'0:57', tags:['Estilo clean','Negro y rojo','Gráficos animados'] },
+  { src:'/portafolio/assets/videos/video-8.mp4', poster:'/portafolio/assets/img/poster-8.jpg', title:'The man who never fell', client:'Motion graphics', dur:'0:21', tags:['Match cut','Fotos de archivo','Texto animado'] }
 ];
 // Videos horizontales (16:9). Para agregar uno: súbelo a portafolio/assets/videos/horizontal-N.mp4 y llena su línea.
 const HVIDEOS = [
   // También acepta videos de YouTube: { yt:'ID_DEL_VIDEO', title:'...', client:'...', dur:'', tags:[...] }
-  { src:'portafolio/assets/videos/horizontal-7.mp4', poster:'portafolio/assets/img/poster-h7.jpg', title:'Repurpose', client:'Talking head', dur:'0:44', tags:['Talking head','Emojis animados','Gráficos animados'] },
-  { src:'portafolio/assets/videos/horizontal-12.mp4', poster:'portafolio/assets/img/poster-h12.jpg', title:'Gaming products on Temu', client:'Motion graphics', dur:'0:14', tags:['Producto','Mockups','Transiciones'] },
-  { src:'portafolio/assets/videos/horizontal-13.mp4', poster:'portafolio/assets/img/poster-h13.jpg', title:'Honduras', client:'Motion graphics 3D', dur:'0:29', tags:['Mapa 3D','Bandera animada','Texto 3D'] },
-  { src:'portafolio/assets/videos/horizontal-15.mp4', poster:'portafolio/assets/img/poster-h15.jpg', title:'Laptop gamer barata', client:'Motion graphics', dur:'0:31', tags:['Producto','Interfaz animada','Mockups'] }
+  { src:'/portafolio/assets/videos/horizontal-7.mp4', poster:'/portafolio/assets/img/poster-h7.jpg', title:'Repurpose', client:'Talking head', dur:'0:44', tags:['Talking head','Emojis animados','Gráficos animados'] },
+  { src:'/portafolio/assets/videos/horizontal-12.mp4', poster:'/portafolio/assets/img/poster-h12.jpg', title:'Gaming products on Temu', client:'Motion graphics', dur:'0:14', tags:['Producto','Mockups','Transiciones'] },
+  { src:'/portafolio/assets/videos/horizontal-13.mp4', poster:'/portafolio/assets/img/poster-h13.jpg', title:'Honduras', client:'Motion graphics 3D', dur:'0:29', tags:['Mapa 3D','Bandera animada','Texto 3D'] },
+  { src:'/portafolio/assets/videos/horizontal-15.mp4', poster:'/portafolio/assets/img/poster-h15.jpg', title:'Laptop gamer barata', client:'Motion graphics', dur:'0:31', tags:['Producto','Interfaz animada','Mockups'] }
 ];
 const CLIENTS = [
-  { name:'Checoperezcuadra',     followers:'43K', img:'portafolio/assets/img/cliente-checo.jpg' },
-  { name:'Disfrutando con Natalia', followers:'2K', img:'portafolio/assets/img/cliente-natalia.jpg' },
-  { name:'IsmaelSalasRealtor',   followers:'4K',  img:'portafolio/assets/img/cliente-ismael.jpg' },
-  { name:'JoeEditor',            followers:'87K', img:'portafolio/assets/img/logo-tigre.jpg' }
+  { name:'Checoperezcuadra',     followers:'43K', img:'/portafolio/assets/img/cliente-checo.jpg' },
+  { name:'Disfrutando con Natalia', followers:'2K', img:'/portafolio/assets/img/cliente-natalia.jpg' },
+  { name:'IsmaelSalasRealtor',   followers:'4K',  img:'/portafolio/assets/img/cliente-ismael.jpg' },
+  { name:'JoeEditor',            followers:'87K', img:'/portafolio/assets/img/logo-tigre.jpg' }
 ];
 /* ================================== */
 

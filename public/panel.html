@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b0b0c">
+<title>Panel | Vive de la edición</title><link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/icono-180.png"><link rel="stylesheet" href="/panel.css"></head>
+<body>
+<header>
+  <strong><img src="/logo.webp" width="36" height="36" alt="">JoeEditor</strong>
+  <nav aria-label="Secciones"><button data-tab="metricas" aria-current="page">Métricas</button><button data-tab="contactos">Contactos</button><button data-tab="agenda">Agenda</button><button data-tab="preguntas">Preguntas</button><button data-tab="videos">Videos</button></nav>
+  <div class="der"><a href="/">Ver landing</a><button id="salir" class="enlace">Salir</button></div>
+</header>
+<main>
+  <section id="metricas">
+    <div class="cab"><h1>Métricas</h1><select id="dias" aria-label="Periodo"><option value="7">Últimos 7 días</option><option value="30" selected>Últimos 30 días</option><option value="90">Últimos 90 días</option><option value="0">Todo</option></select></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="tarjeta"><h2>Hasta dónde llegan</h2><p class="sub">De todas las visitas, cuántas llegan a cada paso.</p><div id="embudo"></div></div>
+    <div class="tarjeta"><h2>Hasta dónde ven la VSL</h2><p class="sub">De quienes le dan al play, qué porcentaje sigue en cada punto del video.</p><div id="retencion"></div></div>
+    <div class="dos"><div class="tarjeta"><h2>Contactos por día</h2><p class="sub">Navegadores que dejaron sus datos, según el día de su primera visita.</p><div id="diario"></div></div>
+    <div class="tarjeta"><h2>De dónde vienen</h2><p class="sub">Añade <code>?utm_source=instagram</code> al enlace para distinguirlos.</p><div id="origen" class="desliza"></div></div></div>
+  </section>
+  <section id="contactos" hidden>
+    <div class="cab"><h1>Contactos</h1><a class="boton" href="/api/admin/leads.csv">Exportar CSV</a></div>
+    <div class="filtros"><input id="buscar" type="search" placeholder="Buscar nombre, teléfono o correo" aria-label="Buscar contactos"><div id="chips" class="chips"></div></div>
+    <div id="lista" class="tarjeta desliza"></div>
+  </section>
+  <section id="agenda" hidden>
+    <div class="cab"><h1>Agenda</h1></div>
+    <div class="tarjeta"><h2>Añadir horas disponibles</h2><p class="sub">Elige los días y escribe las horas separadas por comas, en tu hora local (<span id="zona"></span>). Cada visitante las ve convertidas a su hora. Solo se muestran las que faltan más de 2 horas.</p>
+      <div class="huecos">
+        <label class="cpo"><span>Desde</span><input id="h-desde" type="date"></label>
+        <label class="cpo"><span>Hasta (opcional)</span><input id="h-hasta" type="date"></label>
+        <fieldset class="cpo"><legend>Días de la semana</legend><div id="h-dias" class="semana"></div></fieldset>
+        <label class="cpo ancho"><span>Horas</span><input id="h-horas" placeholder="Ej.: 10:00, 11:00, 16:30"></label>
+      </div>
+      <button id="h-add" class="boton principal">Añadir horas</button>
+    </div>
+    <div class="tarjeta"><h2>Próximas horas</h2><p class="sub">Las reservadas muestran quién agendó. Si quitas una reservada, esa persona pierde su llamada: avísale tú.</p><div id="h-lista"></div></div>
+  </section>
+  <section id="preguntas" hidden>
+    <div class="cab"><h1>Preguntas</h1><button id="q-guardar" class="boton principal">Guardar preguntas</button></div>
+    <p class="sub">Se hacen después de elegir día y hora y de dejar teléfono y correo. Marca «Encaje bajo» en las respuestas que indican que la persona no está lista: puede agendar, pero en Contactos sale con encaje Bajo. Marca «No agenda» en las que deben cortar el formulario: la persona ve una pantalla de salida y no puede reservar. Si es la pregunta de edad (la que trae la web por defecto), sus datos se borran al momento; en las demás, queda en Contactos como «Descartado» con el motivo, y si le cambias la etiqueta ya puede agendar. Si cambias el texto de una opción, las respuestas antiguas a esa opción dejan de verse.</p>
+    <div id="q-lista"></div>
+    <button id="q-nueva" class="boton">Añadir pregunta</button>
+  </section>
+  <section id="videos" hidden>
+    <div class="cab"><h1>Videos</h1></div>
+    <p class="sub">Los videos van dentro de la web. Para cambiar la VSL o los casos de éxito, se sustituyen los archivos del proyecto y se vuelve a publicar.</p>
+    <div class="tarjeta"><h2>VSL</h2><div id="v-vsl"></div></div>
+    <div class="tarjeta"><h2>Casos de éxito</h2><div id="v-casos"></div></div>
+  </section>
+</main>
+<dialog id="ficha"></dialog>
+<div id="nota" role="status"></div>
+<script type="module" src="/panel.js"></script>
+</body></html>
