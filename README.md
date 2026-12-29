@@ -20,7 +20,7 @@ Landing de JoeEditor con VSL, casos de éxito, trabajos, página de agenda con f
 1. Sube esta carpeta a un repositorio de GitHub (mejor **privado**). No subas `.env` ni `node_modules` (ya están en `.gitignore`).
 2. En https://vercel.com → *Add New → Project* → importa el repositorio. Vercel lee `vercel.json` solo: no cambies nada y pulsa *Deploy* (el primer despliegue fallará porque aún no hay base de datos; es normal).
 3. En el proyecto: *Storage → Create Database → Neon (Postgres)* → conéctala al proyecto. Crea la variable `DATABASE_URL`.
-4. *Settings → Environment Variables* → añade `ADMIN_PASSWORD` con la contraseña del panel.
+4. Contraseña del panel: funciona con la huella `CLAVE_PANEL` de `config.mjs`. Para cambiarla, añade `ADMIN_PASSWORD` en *Settings → Environment Variables* y vuelve a publicar: esa manda.
 5. *Deployments* → en el último, *Redeploy*. Al publicar se crean las tablas y unas horas de prueba (Joe las quita desde el panel, pestaña Agenda).
 6. Dominio: *Settings → Domains* → añade el dominio .site y pon en el registrador los registros DNS que indique Vercel.
 7. Cada vez que se suba un cambio a GitHub, Vercel publica solo.

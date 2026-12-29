@@ -1,7 +1,7 @@
 // API de la landing y del panel. Se ejecuta como función de Vercel (api/index.mjs) y en local con dev.mjs.
 // handle(request, { ip }) recibe una petición web estándar y devuelve una Response.
-import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
-import { CANAL, CASES, QUESTIONS as DEFAULT_QUESTIONS, TAGS, VSL } from './config.mjs';
+import { createHash, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
+import { CANAL, CASES, CLAVE_PANEL, QUESTIONS as DEFAULT_QUESTIONS, TAGS, VSL } from './config.mjs';
 import { computeMetrics } from './metrics.mjs';
 import { all, get, run } from './db.mjs';
 
@@ -20,6 +20,13 @@ const log = (lead, text) => run('INSERT INTO activity(lead_id,at,text) VALUES($1
 
 class Fail extends Error { constructor(status, msg) { super(msg); this.status = status; } }
 const sha = (s) => createHash('sha256').update(s).digest('hex');
+// ADMIN_PASSWORD de Vercel si existe; si no, la huella de config.mjs
+function claveCorrecta(password) {
+  const env = process.env.ADMIN_PASSWORD;
+  if (env) return timingSafeEqual(Buffer.from(sha(password)), Buffer.from(sha(env)));
+  const [sal, huella] = CLAVE_PANEL.split(':');
+  return timingSafeEqual(scryptSync(password, sal, 32), Buffer.from(huella, 'hex'));
+}
 
 // Contador en la base de datos: funciona aunque Vercel reparta las peticiones entre varias instancias
 async function limit(key, max, ms) {
@@ -233,10 +240,8 @@ const api = {
   },
   'POST /api/admin/login': async (c) => {
     await limit(`l:${c.ip}`, 8, 9e5); await limit('l:all', 60, 9e5);
-    const PASSWORD = process.env.ADMIN_PASSWORD; // se pone en Vercel: Settings → Environment Variables
-    if (!PASSWORD) throw new Fail(503, 'Falta configurar ADMIN_PASSWORD.');
     const { password } = await body(c.req);
-    if (!timingSafeEqual(Buffer.from(sha(String(password ?? ''))), Buffer.from(sha(PASSWORD)))) throw new Fail(401, 'Contraseña incorrecta.');
+    if (!claveCorrecta(String(password ?? '').trim().slice(0, 200))) throw new Fail(401, 'Contraseña incorrecta.');
     const t = randomBytes(32).toString('base64url');
     await run('DELETE FROM admin_sessions WHERE expires<$1', Date.now());
     await run('INSERT INTO admin_sessions VALUES($1,$2)', sha(t), Date.now() + 7 * 864e5);

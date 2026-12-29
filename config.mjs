@@ -56,3 +56,7 @@ export const CASES = [
   { file: 'juanjose', title: 'Juan José, 2 meses en la comunidad', quote: 'Me ha ayudado mucho a progresar en mis ediciones. Aparte *ha despegado mucho mi marca*' },
   { file: 'lucas', title: 'Lucas Marquez, 1 mes en la comunidad', quote: 'Me gusta mucho que no se trate solamente de aprender a editar, sino también de entender *cómo conseguir clientes*' },
 ];
+
+// Contraseña del panel. Aquí solo va su huella (sal:scrypt): de ella no se puede sacar la contraseña.
+// Si existe ADMIN_PASSWORD en Vercel, manda esa y esta huella no se usa.
+export const CLAVE_PANEL = 'e9af7009f902a7a67635c25f85956263:a8a1e8c8c75939ccd8ca4524ef8a40f20b0de644c5d2895d0a35a368bd24f2bd';
