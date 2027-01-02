@@ -59,4 +59,4 @@ export const CASES = [
 
 // Contraseña del panel. Aquí solo va su huella (sal:scrypt): de ella no se puede sacar la contraseña.
 // Si existe ADMIN_PASSWORD en Vercel, manda esa y esta huella no se usa.
-export const CLAVE_PANEL = 'e9af7009f902a7a67635c25f85956263:a8a1e8c8c75939ccd8ca4524ef8a40f20b0de644c5d2895d0a35a368bd24f2bd';
+export const CLAVE_PANEL = '0187771494cd1f05caf34116665f3bf8:a74901abd3f9e6eec174003a8e3c595e3dd9f5ace8bb28f36a5406f88e9a6679';
