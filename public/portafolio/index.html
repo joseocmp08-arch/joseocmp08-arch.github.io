@@ -77,6 +77,17 @@ nav .btn{padding:11px 20px;font-size:14px}
   .hint{display:none}
 }
 
+/* Secciones con carrusel: no dependen del scroll */
+.scene.plain{height:auto}
+.scene.plain .stick{position:relative;height:100vh;min-height:560px}
+.deck,.ring{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.deck.drag,.ring.drag{cursor:grabbing}
+.deck img,.ring img{-webkit-user-drag:none;pointer-events:none}
+.arrow{width:52px;height:52px;border-radius:50%;border:1px solid #3a3a3a;background:rgba(18,18,18,.8);color:var(--ink);font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:border-color .25s,background .25s;backdrop-filter:blur(6px)}
+.arrow:hover{border-color:var(--red);background:var(--red)}
+#largos .arrow{position:absolute;top:54%;transform:translateY(-50%);z-index:5}
+#largos .prev{left:clamp(10px,3vw,48px)}#largos .next{right:clamp(10px,3vw,48px)}
+.cnav{display:flex;gap:10px;margin-top:24px}
 /* ===== VIDEOS LARGOS: escenario con un video protagonista ===== */
 #largos .stick{perspective:1800px}
 .lhead{position:absolute;top:88px;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;align-items:flex-end;z-index:4}
@@ -85,8 +96,11 @@ nav .btn{padding:11px 20px;font-size:14px}
 .count b{color:var(--ink);font-weight:700}
 .bigname{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-weight:900;font-size:clamp(80px,15vw,260px);letter-spacing:-.05em;line-height:.9;color:transparent;-webkit-text-stroke:1px #2c2c2c;white-space:nowrap;pointer-events:none;z-index:0}
 .glow{position:absolute;left:50%;top:54%;width:70vw;height:50vh;transform:translate(-50%,-50%);border-radius:50%;filter:blur(90px);opacity:.35;z-index:0;transition:background .8s;pointer-events:none}
-.deck{position:absolute;left:50%;top:54%;width:clamp(260px,min(70vw,calc((100vh - 240px) * 16 / 9)),1080px);aspect-ratio:16/9;transform:translate(-50%,-50%);transform-style:preserve-3d;z-index:2}
-.hc{position:absolute;inset:0;border-radius:18px;overflow:hidden;background:#111;border:1px solid #2c2c2c;box-shadow:0 50px 100px rgba(0,0,0,.7);cursor:pointer;will-change:transform,opacity}
+.deck{position:absolute;left:50%;top:54%;width:clamp(260px,min(54vw,calc((100vh - 240px) * 16 / 9)),980px);aspect-ratio:16/9;transform:translate(-50%,-50%);transform-style:preserve-3d;z-index:2}
+.hc{position:absolute;inset:0;border-radius:18px;overflow:hidden;background:#111;border:1px solid #2c2c2c;box-shadow:0 50px 100px rgba(0,0,0,.7);will-change:transform,opacity;transition:filter .35s}
+.hc:not(.on){filter:brightness(.55)}
+.hc:not(.on) .info,.hc:not(.on) .play{opacity:0}
+.hc .info,.hc .play{transition:opacity .3s}
 .hc img,.hc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hc video{opacity:0;transition:opacity .4s}.hc video.ok{opacity:1}
 .hc::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.75));pointer-events:none}
@@ -112,13 +126,13 @@ nav .btn{padding:11px 20px;font-size:14px}
 }
 @media(max-width:700px){
   .lhead{top:78px}
-  .deck{width:88vw;top:50%}
+  .deck{width:78vw;top:50%}
+  #largos .arrow{top:auto;bottom:22px;transform:none;width:44px;height:44px}
   .bigname{font-size:26vw}
   .hc .info span{display:none}
 }
 
 /* ===== VIDEOS CORTOS (extra) ===== */
-#cortos{height:260vh}
 #cortos .stick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center;padding:0 var(--pad)}
 .ctitle h2{font-size:clamp(40px,5vw,80px);line-height:.95;letter-spacing:-.04em;font-weight:800}
 .active{margin-top:26px;min-height:80px}
@@ -205,22 +219,25 @@ footer{display:flex;justify-content:space-between;padding:22px var(--pad) 30px;b
 </section>
 
 <!-- VIDEOS LARGOS -->
-<section class="scene" id="largos">
+<section class="scene plain" id="largos">
   <div class="stick">
     <div class="glow" id="glow"></div>
     <div class="bigname" id="bigname" aria-hidden="true"></div>
     <div class="lhead"><h2>Videos <span class="k">largos</span></h2><span class="count" id="count"></span></div>
     <div class="deck" id="deck"></div>
+    <button class="arrow prev" id="hPrev" type="button" aria-label="Video anterior">‹</button>
+    <button class="arrow next" id="hNext" type="button" aria-label="Video siguiente">›</button>
     <div class="strip" id="strip"></div>
   </div>
 </section>
 
 <!-- VIDEOS CORTOS -->
-<section class="scene" id="cortos">
+<section class="scene plain" id="cortos">
   <div class="stick">
     <div class="ctitle">
       <h2>Y también <span class="k">cortos</span></h2>
       <div class="active" id="active"></div>
+      <div class="cnav"><button class="arrow" id="cPrev" type="button" aria-label="Video anterior">‹</button><button class="arrow" id="cNext" type="button" aria-label="Video siguiente">›</button></div>
     </div>
     <div class="stage"><div class="ring" id="ring"></div></div>
   </div>
@@ -322,11 +339,6 @@ const hcs = [...deck.children];
 $('#strip').innerHTML = HVIDEOS.map((v,i) => `<button type="button" data-i="${i}" aria-label="${esc(v.title)}"><img src="${esc(U(v.poster))}" alt=""><i></i></button>`).join('');
 const thumbs = [...$('#strip').children];
 const largos = $('#largos');
-largos.style.height = (HN * 85 + 40) + 'vh';
-thumbs.forEach((t,i) => t.addEventListener('click', () => {
-  const y = largos.offsetTop + (largos.offsetHeight - innerHeight) * (i / (HN - 1)) + 2;
-  scrollTo({ top:y, behavior:'smooth' });
-}));
 let hActive = -1;
 function setH(i){
   if (i === hActive) return; hActive = i;
@@ -334,8 +346,8 @@ function setH(i){
   $('#bigname').textContent = v.title;
   $('#glow').style.background = v.color || '#e10600';
   $('#count').innerHTML = `<b>${String(i+1).padStart(2,'0')}</b> / ${String(HN).padStart(2,'0')}`;
-  hcs.forEach((c,j) => j === i ? playIn(c) : pauseIn(c));
-  thumbs.forEach((t,j) => t.classList.toggle('on', j === i));
+  hcs.forEach((c,j) => c.classList.toggle('on', j === i));
+  thumbs.forEach((t,j) => { t.classList.toggle('on', j === i); t.querySelector('i').style.width = j === i ? '100%' : '0'; });
 }
 
 /* ---------- Videos cortos ---------- */
@@ -351,7 +363,7 @@ let cActive = -1;
 function setC(i){
   if (i === cActive) return; cActive = i;
   $('#active').innerHTML = `<div class="fade"><h3>${esc(VIDEOS[i].title)}</h3></div>`;
-  cards.forEach((c,j) => { c.classList.toggle('on', j === i); j === i ? playIn(c) : pauseIn(c); });
+  cards.forEach((c,j) => c.classList.toggle('on', j === i));
 }
 
 /* ---------- Clientes y contacto ---------- */
@@ -372,13 +384,80 @@ $('#x').addEventListener('click', closeVideo);
 modal.addEventListener('click', e => { if (e.target === modal) closeVideo(); });
 addEventListener('keydown', e => { if (e.key === 'Escape') closeVideo(); });
 const bind = (els, list) => els.forEach(c => { const go = () => openVideo(list[+c.dataset.i]); c.addEventListener('click', go); c.addEventListener('keydown', e => e.key === 'Enter' && go()); });
-bind(corners, HVIDEOS); bind(hcs, HVIDEOS); bind(cards, VIDEOS);
+bind(corners, HVIDEOS);
 
 /* ---------- Animación ---------- */
 let mx = 0, my = 0, tmx = 0, tmy = 0;
 addEventListener('pointermove', e => { tmx = e.clientX / innerWidth - .5; tmy = e.clientY / innerHeight - .5; }, { passive:true });
 const prog = el => clamp((scrollY - el.offsetTop) / (el.offsetHeight - innerHeight));
 const hero = $('#hero'), cortos = $('#cortos');
+
+/* ---------- Carrusel infinito (arrastrar, flechas, tocar) ---------- */
+function carousel({ root, items, list, look, onActive, prev, next, section }){
+  const N = items.length;
+  const wrap = x => ((x % N) + N) % N;
+  const rel = x => { let d = wrap(x + N / 2) - N / 2; return d; };   // distancia más corta en el círculo
+  let cur = 0, target = 0, drag = null, noClick = 0, act = -1, seen = false;
+  const go = n => { target = Math.round(target) + n; };
+  const goTo = i => { target = Math.round(target) + rel(i - wrap(Math.round(target))); };
+  root.addEventListener('pointerdown', e => { drag = { x:e.clientX, y:e.clientY, start:Math.round(target), moved:false, id:e.pointerId }; });
+  addEventListener('pointermove', e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.moved && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) { drag.moved = true; root.classList.add('drag'); try { root.setPointerCapture(drag.id); } catch {} }
+    if (drag.moved) cur = target = drag.start - dx / Math.max(160, root.offsetWidth * .8);
+  }, { passive:true });
+  const end = () => {
+    if (!drag) return;
+    if (drag.moved) {
+      const delta = cur - drag.start;
+      target = drag.start + (Math.abs(delta) > .12 ? Math.sign(delta) * Math.max(1, Math.round(Math.abs(delta))) : 0);
+      noClick = performance.now() + 120;
+    }
+    root.classList.remove('drag'); drag = null;
+  };
+  addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  items.forEach((el, i) => {
+    el.addEventListener('click', () => {
+      if (performance.now() < noClick) return;
+      const d = rel(i - cur);
+      if (Math.abs(d) < .5) openVideo(list[i]); else goTo(i);
+    });
+    el.addEventListener('keydown', e => { if (e.key === 'Enter') { Math.abs(rel(i - cur)) < .5 ? openVideo(list[i]) : goTo(i); } });
+  });
+  prev && prev.addEventListener('click', () => go(-1));
+  next && next.addEventListener('click', () => go(1));
+  addEventListener('keydown', e => {
+    if (!seen || modal.classList.contains('on')) return;
+    if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1);
+  });
+  new IntersectionObserver(es => { seen = es[0].isIntersecting; act = -1; }, { threshold:.4 }).observe(section);
+  return {
+    goTo,
+    update(){
+      if (!drag || !drag.moved) { cur = lerp(cur, target, .14); if (Math.abs(cur - target) < .001) cur = target; }
+      items.forEach((el, i) => {
+        const d = rel(i - cur), a = Math.abs(d);
+        el.style.transform = look(d, a);
+        const o = clamp(1.7 - a);
+        el.style.opacity = o; el.style.pointerEvents = o < .1 ? 'none' : '';
+        el.style.zIndex = String(100 - Math.round(a * 10));
+      });
+      const i = wrap(Math.round(cur));
+      if (i !== act) { act = i; onActive(i); items.forEach((el, j) => (j === i && seen) ? playIn(el) : pauseIn(el)); }
+      return cur;
+    }
+  };
+}
+const hCar = carousel({
+  root:deck, items:hcs, list:HVIDEOS, section:largos, prev:$('#hPrev'), next:$('#hNext'), onActive:setH,
+  look:(d, a) => `translateX(${d * (PORTRAIT ? 70 : 76)}%) translateZ(${-Math.min(a,1.5) * 180}px) scale(${1 - Math.min(a,1) * .44}) rotateY(${clamp(d,-1,1) * -26 + mx*5}deg) rotateX(${my*-3}deg)`
+});
+thumbs.forEach((t, i) => t.addEventListener('click', () => hCar.goTo(i)));
+const cCar = carousel({
+  root:ring, items:cards, list:VIDEOS, section:cortos, prev:$('#cPrev'), next:$('#cNext'), onActive:setC,
+  look:(d, a) => `translateX(${d * (mobile ? 64 : 84)}%) translateZ(${-Math.min(a,1.5) * 160}px) scale(${1 - Math.min(a,1) * .3}) rotateY(${clamp(d,-1,1) * -32}deg)`
+});
 const t0 = performance.now();
 
 function frame(now){
@@ -403,27 +482,11 @@ function frame(now){
   $('#heroType').style.transform = `translateY(${e1 * -40}px)`;
   $('#hint').style.opacity = clamp(1 - p1 * 5);
 
-  // Videos largos: uno al frente, los demás esperan en 3D.
-  const p2 = reduce ? 0 : prog(largos);
-  const pos = steps(p2 * (HN - 1), HN);
-  hcs.forEach((c, i) => {
-    const d = i - pos, a = Math.abs(d);
-    c.style.transform = `translateX(${d * 72}%) translateZ(${-a * 600}px) rotateY(${clamp(d,-1.2,1.2) * -34 + mx*6}deg) rotateX(${my*-4}deg)`;
-    c.style.opacity = clamp(1.25 - a * .6);
-    c.style.zIndex = String(100 - Math.round(a * 10));
-  });
-  setH(Math.round(pos));
-  thumbs.forEach((t, i) => t.querySelector('i').style.width = (clamp(1 - Math.abs(i - pos)) * 100) + '%');
-  $('#bigname').style.transform = `translate(${(Math.round(pos) - pos) * 30}vw,-50%)`;
-
-  // Videos cortos
-  const p3 = reduce ? 0 : prog(cortos);
-  const cp = steps(clamp((p3 - .05) / .9) * (RN - 1), RN);
+  // Carruseles
+  const hp = hCar.update();
+  $('#bigname').style.transform = `translate(${(Math.round(hp) - hp) * 30}vw,-50%)`;
   ring.style.transform = `rotateX(${my * -6}deg) rotateY(${mx * 10}deg)`;
-  cards.forEach((c, i) => { const d = i - cp, a = Math.abs(d);
-    c.style.transform = `translateX(${d * (mobile ? 62 : 88)}%) translateZ(${-a * 240}px) rotateY(${clamp(d,-1.4,1.4) * -38}deg)`;
-    c.style.zIndex = String(100 - Math.round(a * 10)); c.style.opacity = clamp(1.6 - a * .55); });
-  setC(Math.round(cp));
+  cCar.update();
 
   requestAnimationFrame(frame);
 }
